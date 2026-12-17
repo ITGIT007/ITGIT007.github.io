@@ -73,11 +73,20 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
-  { url: '/ban-xe-tang/', title: 'Xe Tăng Thép', emoji: '🪖', art: 'tank', badge: 'MỚI',
+  { url: '/dua-xe/', title: 'Đua Xe', emoji: '🏎️', art: 'race', badge: 'MỚI',
+    desc: 'Giơ hai tay như cầm vô lăng để lái, nắm tay để phanh! Đua 3 vòng với 5 tay đua trên đường đồng quê, đèo thông và đường Grand Prix, tiếng động cơ V8 như thật.',
+    chips: ['🛞 Hai bàn tay', '🖱 Chuột / phím', '🏁 Tốc độ'] },
+  { url: '/xay-cau/', title: 'Xây Cầu', emoji: '🌉', art: 'bridge', badge: 'MỚI',
+    desc: 'Chọn ván, gỗ thông, gỗ lim, tre, dây cáp ghép thành cầu qua sông, hào thành, hẻm núi, vực sâu – rồi tự lái xe địa hình, bán tải, xe tải chạy thử tải.',
+    chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '🧠 Kỹ thuật'] },
+  { url: '/hung-trung/', title: 'Hứng Trứng', emoji: '🥚', art: 'egg', badge: 'MỚI',
+    desc: 'Di bàn tay đưa giỏ hứng trứng gà, vịt, cút, ngỗng và trứng vàng; né trứng thối, phân gà. Gà mái cục tác, gà trống gáy vang cả trang trại!',
+    chips: ['✋ Bàn tay', '🖱 Chuột / chạm', '👨‍👩‍👧 Gia đình'] },
+  { url: '/ban-xe-tang/', title: 'Xe Tăng Thép', emoji: '🪖', art: 'tank',
     desc: 'Di bàn tay để ngắm, nắm tay để khai hoả! Chặn đứng từng đợt xe tăng, trực thăng, pháo tự hành và siêu xe tăng trên đồng cỏ, sa mạc, tuyết trắng.',
     chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '💥 Hành động'] },
-  { url: '/cau-ca/', title: 'Câu Cá', emoji: '🎣', art: 'fish', badge: 'MỚI',
-    desc: 'Ngồi bến sông quê hay ra biển đảo, thả câu, chờ phao chìm rồi giật – giữ dây căng vừa phải để kéo cá chép, cá ngừ, mực… và sưu tầm đủ 14 loài.',
+  { url: '/cau-ca/', title: 'Câu Cá', emoji: '🎣', art: 'fish',
+    desc: 'Ngồi bến sông quê hay ra biển đảo, thả câu, chờ phao chìm rồi giật – giữ dây căng vừa phải để kéo cá chép, cá ngừ, mực… và sưu tầm đủ 26 loài.',
     chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '🐟 Thư giãn'] },
   { url: '/chem-hoa-qua/', title: 'Chém Hoa Quả', emoji: '🍉', art: 'fruit',
     desc: 'Vung ngón trỏ chém hơn 20 loại trái cây, phá dưa hấu khổng lồ, nhặt vật phẩm ❄️🧲🌶️, mở khóa kiếm mới và làm nhiệm vụ mỗi ngày!',
@@ -88,6 +97,36 @@ const GAMES = [
 ];
 
 const ART = {
+  race(g, w, h) {
+    g.fillStyle = '#4f8f3a'; g.fillRect(0, 0, w, h); g.lineJoin = 'round';
+    const path = () => { g.beginPath(); g.moveTo(-20, h * 0.85); g.bezierCurveTo(w * 0.3, h * 0.95, w * 0.25, h * 0.2, w * 0.55, h * 0.25); g.bezierCurveTo(w * 0.85, h * 0.3, w * 0.8, h * 0.8, w + 20, h * 0.7); };
+    path(); g.strokeStyle = '#d32f2f'; g.lineWidth = 46; g.stroke(); g.setLineDash([10, 10]); g.strokeStyle = '#fff'; g.stroke(); g.setLineDash([]);
+    path(); g.strokeStyle = '#fff'; g.lineWidth = 40; g.stroke(); path(); g.strokeStyle = '#3d3e42'; g.lineWidth = 37; g.stroke();
+    const car = (x, y, a, c) => { g.save(); g.translate(x, y); g.rotate(a); g.fillStyle = 'rgba(0,0,0,.35)'; g.fillRect(-13, -5, 28, 14); g.fillStyle = '#111'; g.fillRect(-10, -8, 7, 16); g.fillRect(5, -8, 7, 16); g.fillStyle = c; g.beginPath(); g.roundRect ? g.roundRect(-14, -7, 28, 14, 5) : g.rect(-14, -7, 28, 14); g.fill(); g.fillStyle = '#1b2733'; g.fillRect(-4, -5, 9, 10); g.fillStyle = '#fff'; g.fillRect(-14, -1.5, 28, 3); g.restore(); };
+    car(w * 0.42, h * 0.31, -0.25, '#1565c0'); car(w * 0.62, h * 0.27, 0.15, '#ffd600'); car(w * 0.24, h * 0.62, -1.2, '#d32f2f');
+    for (let i = 0; i < 9; i++) { const x = (i * 97) % w, y = (i * 53) % h; if (y > h * 0.45 && y < h * 0.6) { g.fillStyle = '#2e5a24'; g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill(); } }
+  },
+  bridge(g, w, h) {
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#5fb1ea'); sky.addColorStop(1, '#e9f6fb'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#9fb3c8'; g.beginPath(); g.moveTo(0, h * 0.55); for (let x = 0; x <= w; x += 30) g.lineTo(x, h * 0.55 - Math.abs(Math.sin(x * 0.02)) * 50); g.lineTo(w, h); g.lineTo(0, h); g.fill();
+    g.fillStyle = '#2f6f9a'; g.fillRect(0, h * 0.75, w, h * 0.25);
+    g.fillStyle = '#8d8478'; g.fillRect(0, h * 0.55, w * 0.2, h); g.fillRect(w * 0.8, h * 0.55, w * 0.2, h); g.fillStyle = '#5f9a3a'; g.fillRect(0, h * 0.53, w * 0.2, 6); g.fillRect(w * 0.8, h * 0.53, w * 0.2, 6);
+    const y = h * 0.55, x0 = w * 0.2, x1 = w * 0.8, n = 4, dx = (x1 - x0) / n, top = y - 38;
+    g.lineCap = 'round'; g.strokeStyle = '#a0522d'; g.lineWidth = 6;
+    for (let i = 0; i < n; i++) { g.beginPath(); g.moveTo(x0 + i * dx, y); g.lineTo(x0 + (i + 0.5) * dx, top); g.lineTo(x0 + (i + 1) * dx, y); g.stroke(); }
+    g.beginPath(); g.moveTo(x0 + dx * 0.5, top); g.lineTo(x0 + dx * (n - 0.5), top); g.stroke();
+    g.fillStyle = '#c8955a'; g.fillRect(x0, y - 2, x1 - x0, 8); g.fillStyle = '#90a4ae'; for (let i = 0; i <= n * 2; i++) { g.beginPath(); g.arc(x0 + i * dx / 2, i % 2 ? top : y, 4, 0, Math.PI * 2); g.fill(); }
+    g.fillStyle = '#d84315'; g.fillRect(w * 0.42, y - 26, 44, 18); g.fillStyle = '#90caf9'; g.fillRect(w * 0.42 + 24, y - 24, 12, 8); g.fillStyle = '#111'; g.beginPath(); g.arc(w * 0.42 + 8, y - 7, 7, 0, Math.PI * 2); g.arc(w * 0.42 + 36, y - 7, 7, 0, Math.PI * 2); g.fill();
+  },
+  egg(g, w, h) {
+    const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#5fb1ea'); sky.addColorStop(1, '#d6efff'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#6aa84f'; g.fillRect(0, h * 0.7, w, h * 0.3); g.fillStyle = '#7a5230'; g.fillRect(0, h * 0.2, w, 8); g.fillStyle = '#e8c86a'; g.fillRect(0, h * 0.2 - 4, w, 4);
+    const hen = (x, c) => { const y = h * 0.2 - 4; g.fillStyle = c; g.beginPath(); g.ellipse(x, y - 14, 20, 15, 0, 0, Math.PI * 2); g.fill(); g.beginPath(); g.arc(x + 15, y - 30, 9, 0, Math.PI * 2); g.fill(); g.fillStyle = '#e53935'; g.beginPath(); g.arc(x + 15, y - 40, 5, 0, Math.PI * 2); g.fill(); g.fillStyle = '#ffb300'; g.beginPath(); g.moveTo(x + 23, y - 32); g.lineTo(x + 31, y - 29); g.lineTo(x + 23, y - 27); g.fill(); g.fillStyle = '#111'; g.beginPath(); g.arc(x + 18, y - 32, 1.6, 0, Math.PI * 2); g.fill(); };
+    hen(w * 0.2, '#a8531f'); hen(w * 0.5, '#f2efe8'); hen(w * 0.8, '#2b2a2c');
+    const egg = (x, y, c) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, 8, 10.5, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = 'rgba(255,255,255,.6)'; g.beginPath(); g.ellipse(x - 3, y - 4, 2.5, 3.5, -0.4, 0, Math.PI * 2); g.fill(); };
+    egg(w * 0.22, h * 0.42, '#fdfaf2'); egg(w * 0.52, h * 0.55, '#f7dcb8'); egg(w * 0.8, h * 0.38, '#ffd54f');
+    g.fillStyle = '#8b5a2b'; g.beginPath(); g.moveTo(w * 0.4, h * 0.78); g.lineTo(w * 0.6, h * 0.78); g.lineTo(w * 0.57, h * 0.93); g.lineTo(w * 0.43, h * 0.93); g.fill(); g.strokeStyle = '#5d3a17'; g.lineWidth = 3; g.beginPath(); g.arc(w * 0.5, h * 0.78, w * 0.08, Math.PI, 0); g.stroke();
+  },
   gold(g, w, h) {
     const sky = g.createLinearGradient(0, 0, 0, h * 0.35); sky.addColorStop(0, '#4f9fe0'); sky.addColorStop(1, '#bfe3f7'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.35);
     g.fillStyle = '#6aa84f'; g.fillRect(0, h * 0.33, w, h * 0.04);
@@ -182,8 +221,15 @@ grid.appendChild(soon);
 /* Bảng xếp hạng chung: đọc điểm mà các game đã lưu (cùng tên miền nên dùng chung localStorage) */
 function escH(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []);
+const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
+const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🏎️ Đua Xe · Vòng Đồng Xanh', url: '/dua-xe/', rows: (dx.t0 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
+  { title: '🏎️ Đua Xe · Đèo Đồi Thông', url: '/dua-xe/', rows: (dx.t1 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
+  { title: '🏎️ Đua Xe · Grand Prix', url: '/dua-xe/', rows: (dx.t2 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
+  { title: '🌉 Xây Cầu', url: '/xay-cau/', rows: (Array.isArray(xc) ? xc : []).map(e => [e.n + ' · ' + e.l + ' màn', e.s + ' điểm']) },
+  { title: '🥚 Hứng Trứng · Cổ điển', url: '/hung-trung/', rows: (ht.classic || []).map(e => [e.n, e.s + ' điểm']) },
+  { title: '🥚 Hứng Trứng · 60 giây', url: '/hung-trung/', rows: (ht.timed || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '🪖 Xe Tăng Thép', url: '/ban-xe-tang/', rows: (Array.isArray(xt) ? xt : []).map(e => [e.n + ' · đợt ' + e.w, e.s + ' điểm']) },
   { title: '🎣 Câu Cá · Sông quê', url: '/cau-ca/', rows: (cc.song || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '🎣 Câu Cá · Biển đảo', url: '/cau-ca/', rows: (cc.bien || []).map(e => [e.n, e.s + ' điểm']) },
