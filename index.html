@@ -35,6 +35,15 @@
   .tips h3 { margin:0 0 6px; color:var(--gold); font-size:17px; }
   .tips ul { margin:0; padding-left:20px; }
   footer { text-align:center; color:#8f9ac4; font-size:13px; padding:0 16px 30px; }
+  .lbsec { margin-top:28px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:14px 18px; }
+  .lbsec h3 { margin:0 0 10px; color:var(--gold); font-size:18px; }
+  .lbgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+  .lbcol h4 { margin:0 0 6px; font-size:15px; color:#fff; }
+  .lbcol table { width:100%; border-collapse:collapse; font-size:14px; color:#d7defa; }
+  .lbcol td { padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.08); }
+  .lbcol td:last-child { text-align:right; color:var(--gold); font-weight:700; }
+  .lbcol .empty { color:#9aa6d6; font-size:14px; margin:4px 0; }
+  .lbnote { margin:10px 0 0; font-size:12.5px; color:#9aa6d6; }
 </style>
 </head>
 <body>
@@ -44,6 +53,7 @@
 </header>
 <main>
   <div class="grid" id="grid"></div>
+  <section class="lbsec"><h3>🏆 Bảng xếp hạng</h3><div class="lbgrid" id="lbgrid"></div><p class="lbnote">Điểm được lưu trên trình duyệt của máy này.</p></section>
   <div class="tips">
     <h3>💡 Mẹo chơi bằng camera</h3>
     <ul>
@@ -64,10 +74,10 @@
    ======================================================================= */
 const GAMES = [
   { url: '/chem-hoa-qua/', title: 'Chém Hoa Quả', emoji: '🍉', art: 'fruit', badge: 'MỚI',
-    desc: 'Vung ngón trỏ chém dưa hấu, xoài, thanh long… tránh tổ ong vò vẽ. Chém nhiều quả một nhát để ăn combo!',
-    chips: ['☝️ Ngón tay', '🖱 Chuột / chạm', '👥 Dùng 2 tay'] },
+    desc: 'Vung ngón trỏ chém hơn 20 loại trái cây, phá dưa hấu khổng lồ, nhặt vật phẩm ❄️🧲🌶️, mở khóa kiếm mới và làm nhiệm vụ mỗi ngày!',
+    chips: ['☝️ Ngón tay', '🖱 Chuột / chạm', '👥 2 người'] },
   { url: '/dao-vang-2/', title: 'Đào Vàng 2', emoji: '⛏️', art: 'gold',
-    desc: 'Xoè rồi nắm tay để thả móc, kéo vàng, kim cương và bắt chuột ngậm vàng. Qua màn, mua đồ ở cửa hàng.',
+    desc: 'Xoè rồi nắm tay để thả móc, kéo vàng, kim cương, bắt chuột ngậm vàng. Từ màn 6 có hang băng và đáy biển, mua móc nam châm ở cửa hàng.', badge: 'MỚI',
     chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '📚 Kiến thức'] }
 ];
 
@@ -133,6 +143,19 @@ GAMES.forEach(gm => {
 const soon = document.createElement('div'); soon.className = 'card soon';
 soon.innerHTML = '<div class="big">🎮</div><p class="desc" style="flex:0">Sắp có thêm game mới…</p>';
 grid.appendChild(soon);
+
+/* Bảng xếp hạng chung: đọc điểm mà các game đã lưu (cùng tên miền nên dùng chung localStorage) */
+function escH(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
+function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
+const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []);
+const BOARDS = [
+  { title: '🍉 Chém Hoa Quả · Cổ điển', url: '/chem-hoa-qua/', rows: (chq.classic || []).map(e => [e.n, e.s + ' điểm']) },
+  { title: '🍉 Chém Hoa Quả · 60 giây', url: '/chem-hoa-qua/', rows: (chq.timed || []).map(e => [e.n, e.s + ' điểm']) },
+  { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
+];
+document.getElementById('lbgrid').innerHTML = BOARDS.map(b => `<div class="lbcol"><h4>${b.title}</h4>${b.rows.length
+  ? `<table>${b.rows.slice(0, 5).map((r, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>`
+  : `<p class="empty">Chưa có ai – <a href="${b.url}" style="color:var(--gold)">chơi ngay</a> để ghi tên đầu tiên!</p>`}</div>`).join('');
 </script>
 </body>
 </html>
