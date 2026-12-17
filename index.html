@@ -73,6 +73,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/hoa-si-bong/', title: 'Họa Sĩ Bóng Đổ', emoji: '🏮', art: 'shadow', badge: 'SÁNG TẠO',
+    desc: 'Ghép các mảnh gỗ sau màn giấy dó dưới ánh đèn dầu để bóng hiện ra ngôi nhà, con cá, con thuyền, lâu đài... Xoay mảnh, ghép khít là bóng hóa thành tranh màu!',
+    chips: ['🤏 Kéo – xoay', '🧩 10 hình', '🎨 Không gian'] },
   { url: '/can-thang-bang/', title: 'Cân Thăng Bằng', emoji: '⚖️', art: 'scale', badge: 'TRÍ TUỆ',
     desc: 'Kéo quả cân gang treo lên đòn gỗ để cân với bí ngô, dưa hấu, bao gạo, đe sắt. Học nguyên lý đòn bẩy: khối lượng × khoảng cách!',
     chips: ['✊ Cầm – thả', '🖱 Kéo thả', '🔬 Vật lý'] },
@@ -106,6 +109,12 @@ const GAMES = [
 ];
 
 const ART = {
+  shadow(g, w, h) {
+    const bg = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7); bg.addColorStop(0, '#4a3020'); bg.addColorStop(1, '#140b05'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const px = w * 0.2, py = h * 0.1, pw = w * 0.6, ph = h * 0.75, pg = g.createRadialGradient(w / 2, h * 0.55, 5, w / 2, h / 2, pw * 0.7); pg.addColorStop(0, '#fff3d6'); pg.addColorStop(1, '#c9a66b'); g.fillStyle = pg; g.fillRect(px, py, pw, ph); g.strokeStyle = '#d8c070'; g.lineWidth = 6; g.strokeRect(px, py, pw, ph);
+    g.fillStyle = '#2a1608'; g.filter = 'blur(1.5px)'; const cx = w / 2, cy = h * 0.5, u = pw * 0.18; g.beginPath(); g.moveTo(cx - u * 1.6, cy); g.lineTo(cx, cy - u * 1.5); g.lineTo(cx + u * 1.6, cy); g.closePath(); g.fill(); g.fillRect(cx - u * 1.2, cy, u * 2.4, u * 1.5); g.filter = 'none';
+    g.fillStyle = '#ffb300'; g.beginPath(); g.ellipse(w / 2, h * 0.92, 5, 9, 0, 0, Math.PI * 2); g.fill();
+  },
   scale(g, w, h) {
     const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#e9dcc3'); bg.addColorStop(1, '#c9b48f'); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = '#8a5a35'; g.fillRect(0, h * 0.85, w, h * 0.15);
     g.fillStyle = '#7a4e26'; g.beginPath(); g.moveTo(w / 2 - 8, h * 0.45); g.lineTo(w / 2 + 8, h * 0.45); g.lineTo(w / 2 + 30, h * 0.85); g.lineTo(w / 2 - 30, h * 0.85); g.fill();
@@ -257,6 +266,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🏮 Họa Sĩ Bóng Đổ', url: '/hoa-si-bong/', rows: (readJSON('hsb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚖️ Cân Thăng Bằng', url: '/can-thang-bang/', rows: (readJSON('ctb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🤖 Robot Lập Trình', url: '/robot-lap-trinh/', rows: (readJSON('rl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '💧 Mạch Nước', url: '/mach-nuoc/', rows: (readJSON('mn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
