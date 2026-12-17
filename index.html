@@ -73,11 +73,17 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
-  { url: '/chem-hoa-qua/', title: 'Chém Hoa Quả', emoji: '🍉', art: 'fruit', badge: 'MỚI',
+  { url: '/ban-xe-tang/', title: 'Xe Tăng Thép', emoji: '🪖', art: 'tank', badge: 'MỚI',
+    desc: 'Di bàn tay để ngắm, nắm tay để khai hoả! Chặn đứng từng đợt xe tăng, trực thăng, pháo tự hành và siêu xe tăng trên đồng cỏ, sa mạc, tuyết trắng.',
+    chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '💥 Hành động'] },
+  { url: '/cau-ca/', title: 'Câu Cá', emoji: '🎣', art: 'fish', badge: 'MỚI',
+    desc: 'Ngồi bến sông quê hay ra biển đảo, thả câu, chờ phao chìm rồi giật – giữ dây căng vừa phải để kéo cá chép, cá ngừ, mực… và sưu tầm đủ 14 loài.',
+    chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '🐟 Thư giãn'] },
+  { url: '/chem-hoa-qua/', title: 'Chém Hoa Quả', emoji: '🍉', art: 'fruit',
     desc: 'Vung ngón trỏ chém hơn 20 loại trái cây, phá dưa hấu khổng lồ, nhặt vật phẩm ❄️🧲🌶️, mở khóa kiếm mới và làm nhiệm vụ mỗi ngày!',
     chips: ['☝️ Ngón tay', '🖱 Chuột / chạm', '👥 2 người'] },
   { url: '/dao-vang-2/', title: 'Đào Vàng 2', emoji: '⛏️', art: 'gold',
-    desc: 'Xoè rồi nắm tay để thả móc, kéo vàng, kim cương, bắt chuột ngậm vàng. Từ màn 6 có hang băng và đáy biển, mua móc nam châm ở cửa hàng.', badge: 'MỚI',
+    desc: 'Xoè rồi nắm tay để thả móc, kéo vàng, kim cương, bắt chuột ngậm vàng. Từ màn 6 có hang băng và đáy biển, mua móc nam châm ở cửa hàng.',
     chips: ['✊ Cử chỉ tay', '🖱 Chuột / chạm', '📚 Kiến thức'] }
 ];
 
@@ -101,6 +107,35 @@ const ART = {
     // thợ mỏ
     g.fillStyle = '#b23a2a'; g.fillRect(px + 50, h * 0.2, 12, 18); g.fillStyle = '#34506e'; g.fillRect(px + 50, h * 0.27, 12, 10);
     g.fillStyle = '#e2a77f'; g.beginPath(); g.arc(px + 56, h * 0.17, 7, 0, Math.PI * 2); g.fill(); g.fillStyle = '#ffd54f'; g.beginPath(); g.arc(px + 56, h * 0.155, 8, Math.PI, 0); g.fill();
+  },
+  tank(g, w, h) {
+    g.fillStyle = '#6a8d3d'; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 40; i++) { g.fillStyle = i % 2 ? 'rgba(80,115,48,0.5)' : 'rgba(134,166,80,0.45)'; g.beginPath(); g.arc((i * 73) % w, (i * 41) % h, 18 + (i % 5) * 6, 0, Math.PI * 2); g.fill(); }
+    g.strokeStyle = '#8a7350'; g.lineWidth = 26; g.lineCap = 'round'; g.beginPath(); g.moveTo(w * 0.62, -10); g.quadraticCurveTo(w * 0.4, h * 0.5, w * 0.58, h + 10); g.stroke();
+    const tk = (x, y, a, ta, col, s) => { g.save(); g.translate(x, y); g.fillStyle = 'rgba(0,0,0,0.3)'; g.fillRect(-s * 0.45 + 4, -s * 0.32 + 5, s * 0.9, s * 0.64); g.rotate(a);
+      g.fillStyle = '#2b2a25'; g.fillRect(-s * 0.45, -s * 0.32, s * 0.9, s * 0.15); g.fillRect(-s * 0.45, s * 0.17, s * 0.9, s * 0.15);
+      g.fillStyle = col; g.fillRect(-s * 0.42, -s * 0.2, s * 0.84, s * 0.4); g.rotate(ta - a); g.fillStyle = '#333'; g.fillRect(0, -s * 0.04, s * 0.6, s * 0.08);
+      const tg = g.createRadialGradient(-s * 0.06, -s * 0.06, 1, 0, 0, s * 0.2); tg.addColorStop(0, '#fff8'); tg.addColorStop(1, col); g.fillStyle = tg; g.beginPath(); g.arc(0, 0, s * 0.18, 0, Math.PI * 2); g.fill(); g.restore(); };
+    tk(w * 0.5, h * 0.82, 0, -1.4, '#5b6a36', 70); tk(w * 0.2, h * 0.25, Math.PI / 2, 1.2, '#8b7b52', 52); tk(w * 0.8, h * 0.3, Math.PI / 2, 2.0, '#6e7262', 56);
+    const bx = w * 0.25, by = h * 0.32, gr = g.createRadialGradient(bx, by, 0, bx, by, 34); gr.addColorStop(0, 'rgba(255,245,200,1)'); gr.addColorStop(0.4, 'rgba(255,150,40,0.9)'); gr.addColorStop(1, 'rgba(200,40,0,0)'); g.fillStyle = gr; g.beginPath(); g.arc(bx, by, 34, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = 'rgba(255,250,200,0.9)'; g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.47, h * 0.7); g.lineTo(w * 0.32, h * 0.42); g.stroke();
+    g.strokeStyle = 'rgba(255,80,60,0.9)'; g.lineWidth = 2; g.beginPath(); g.arc(w * 0.25, h * 0.32, 14, 0, Math.PI * 2); g.stroke();
+  },
+  fish(g, w, h) {
+    const sky = g.createLinearGradient(0, 0, 0, h * 0.35); sky.addColorStop(0, '#5aa9e6'); sky.addColorStop(1, '#d6eefa'); g.fillStyle = sky; g.fillRect(0, 0, w, h * 0.35);
+    g.fillStyle = '#5f9e45'; for (let x = 0; x < w; x += 22) { g.beginPath(); g.arc(x, h * 0.33, 14 + (x % 3) * 4, Math.PI, 0); g.fill(); }
+    const wa = g.createLinearGradient(0, h * 0.35, 0, h); wa.addColorStop(0, '#5f9a8a'); wa.addColorStop(1, '#1f4a44'); g.fillStyle = wa; g.fillRect(0, h * 0.35, w, h * 0.65);
+    g.fillStyle = 'rgba(255,255,255,0.08)'; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(w * (0.15 + i * 0.2), h * 0.35); g.lineTo(w * (0.1 + i * 0.2), h); g.lineTo(w * (0.18 + i * 0.2), h); g.closePath(); g.fill(); }
+    g.fillStyle = '#6b4a2b'; g.fillRect(0, h * 0.32, w * 0.2, 6); g.fillRect(w * 0.04, h * 0.32, 4, h * 0.68); g.fillRect(w * 0.16, h * 0.32, 4, h * 0.68);
+    g.fillStyle = '#d8b46a'; g.beginPath(); g.moveTo(w * 0.07, h * 0.17); g.lineTo(w * 0.15, h * 0.17); g.lineTo(w * 0.11, h * 0.1); g.fill();
+    g.fillStyle = '#2f5d8a'; g.fillRect(w * 0.095, h * 0.18, 12, 16);
+    g.strokeStyle = '#c99a4a'; g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.13, h * 0.22); g.quadraticCurveTo(w * 0.35, h * 0.02, w * 0.55, h * 0.12); g.stroke();
+    g.strokeStyle = 'rgba(255,255,255,0.8)'; g.lineWidth = 1; g.beginPath(); g.moveTo(w * 0.55, h * 0.12); g.lineTo(w * 0.6, h * 0.36); g.lineTo(w * 0.6, h * 0.6); g.stroke();
+    g.fillStyle = '#e53935'; g.beginPath(); g.ellipse(w * 0.6, h * 0.355, 3, 6, 0, 0, Math.PI * 2); g.fill();
+    const fish = (x, y, s, c1, c2, d) => { g.save(); g.translate(x, y); g.scale(d, 1); g.fillStyle = c2; g.beginPath(); g.moveTo(-s * 0.9, 0); g.lineTo(-s * 1.4, -s * 0.4); g.lineTo(-s * 1.4, s * 0.4); g.closePath(); g.fill();
+      const gr = g.createLinearGradient(0, -s * 0.4, 0, s * 0.4); gr.addColorStop(0, c2); gr.addColorStop(0.5, c1); gr.addColorStop(1, '#f5ecd0'); g.fillStyle = gr; g.beginPath(); g.ellipse(0, 0, s, s * 0.42, 0, 0, Math.PI * 2); g.fill();
+      g.fillStyle = '#111'; g.beginPath(); g.arc(s * 0.62, -s * 0.08, s * 0.08, 0, Math.PI * 2); g.fill(); g.restore(); };
+    fish(w * 0.64, h * 0.64, 26, '#d9a441', '#8a5a1c', -1); fish(w * 0.35, h * 0.8, 18, '#b0bec5', '#546e7a', 1); fish(w * 0.85, h * 0.85, 14, '#ff8a50', '#bf360c', -1);
   },
   fruit(g, w, h) {
     const sky = g.createLinearGradient(0, 0, 0, h); sky.addColorStop(0, '#5aa9e6'); sky.addColorStop(0.7, '#cdeaf8'); sky.addColorStop(1, '#7cb342'); g.fillStyle = sky; g.fillRect(0, 0, w, h);
@@ -147,8 +182,11 @@ grid.appendChild(soon);
 /* Bảng xếp hạng chung: đọc điểm mà các game đã lưu (cùng tên miền nên dùng chung localStorage) */
 function escH(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
-const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []);
+const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []);
 const BOARDS = [
+  { title: '🪖 Xe Tăng Thép', url: '/ban-xe-tang/', rows: (Array.isArray(xt) ? xt : []).map(e => [e.n + ' · đợt ' + e.w, e.s + ' điểm']) },
+  { title: '🎣 Câu Cá · Sông quê', url: '/cau-ca/', rows: (cc.song || []).map(e => [e.n, e.s + ' điểm']) },
+  { title: '🎣 Câu Cá · Biển đảo', url: '/cau-ca/', rows: (cc.bien || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '🍉 Chém Hoa Quả · Cổ điển', url: '/chem-hoa-qua/', rows: (chq.classic || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '🍉 Chém Hoa Quả · 60 giây', url: '/chem-hoa-qua/', rows: (chq.timed || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
