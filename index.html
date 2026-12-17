@@ -73,6 +73,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/mach-nuoc/', title: 'Mạch Nước', emoji: '💧', art: 'pipe', badge: 'TRÍ TUỆ',
+    desc: 'Xoay các đoạn máng đá dẫn nước từ giếng về ruộng lúa khô. 24 màn, bịt kín mọi lối rò, xoay càng ít càng nhiều sao!',
+    chips: ['🤏 Chụm tay', '🖱 Chuột / chạm', '🧠 Tư duy'] },
   { url: '/dua-xe/', title: 'Đua Xe', emoji: '🏎️', art: 'race', badge: 'MỚI',
     desc: 'Giơ hai tay như cầm vô lăng để lái, nắm tay để phanh! Đua 3 vòng với 5 tay đua trên đường đồng quê, đèo thông và đường Grand Prix, tiếng động cơ V8 như thật.',
     chips: ['🛞 Hai bàn tay', '🖱 Chuột / phím', '🏁 Tốc độ'] },
@@ -97,6 +100,14 @@ const GAMES = [
 ];
 
 const ART = {
+  pipe(g, w, h) {
+    g.fillStyle = '#5e8f37'; g.fillRect(0, 0, w, h); g.fillStyle = '#8d6b48'; g.fillRect(w * 0.18, h * 0.12, w * 0.62, h * 0.76);
+    const p = () => { g.beginPath(); g.moveTo(w * 0.05, h * 0.62); g.lineTo(w * 0.3, h * 0.62); g.arcTo(w * 0.42, h * 0.62, w * 0.42, h * 0.45, h * 0.15); g.lineTo(w * 0.42, h * 0.38); g.arcTo(w * 0.42, h * 0.28, w * 0.55, h * 0.28, h * 0.1); g.lineTo(w * 0.85, h * 0.28); };
+    g.lineCap = 'butt'; for (const [lw, c] of [[30, '#8a8378'], [18, '#3a2c1e'], [12, '#5d4a34']]) { p(); g.strokeStyle = c; g.lineWidth = lw; g.stroke(); }
+    p(); g.strokeStyle = '#3a8cc8'; g.lineWidth = 10; g.stroke(); g.setLineDash([4, 9]); p(); g.strokeStyle = 'rgba(255,255,255,.5)'; g.lineWidth = 2; g.stroke(); g.setLineDash([]);
+    g.fillStyle = '#2a6fa3'; g.beginPath(); g.arc(w * 0.07, h * 0.62, 20, 0, Math.PI * 2); g.fill(); g.strokeStyle = '#8a8378'; g.lineWidth = 6; g.stroke();
+    g.fillStyle = '#7fb04a'; g.fillRect(w * 0.82, h * 0.16, w * 0.16, h * 0.24); g.strokeStyle = '#2e7d32'; g.lineWidth = 2; for (let i = 0; i < 6; i++) { g.beginPath(); g.moveTo(w * 0.84 + i * 8, h * 0.36); g.lineTo(w * 0.84 + i * 8, h * 0.24); g.stroke(); }
+  },
   race(g, w, h) {
     g.fillStyle = '#4f8f3a'; g.fillRect(0, 0, w, h); g.lineJoin = 'round';
     const path = () => { g.beginPath(); g.moveTo(-20, h * 0.85); g.bezierCurveTo(w * 0.3, h * 0.95, w * 0.25, h * 0.2, w * 0.55, h * 0.25); g.bezierCurveTo(w * 0.85, h * 0.3, w * 0.8, h * 0.8, w + 20, h * 0.7); };
@@ -224,6 +235,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '💧 Mạch Nước', url: '/mach-nuoc/', rows: (readJSON('mn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏎️ Đua Xe · Vòng Đồng Xanh', url: '/dua-xe/', rows: (dx.t0 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
   { title: '🏎️ Đua Xe · Đèo Đồi Thông', url: '/dua-xe/', rows: (dx.t1 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
   { title: '🏎️ Đua Xe · Grand Prix', url: '/dua-xe/', rows: (dx.t2 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
