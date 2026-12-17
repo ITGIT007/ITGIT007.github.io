@@ -73,6 +73,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/robot-lap-trinh/', title: 'Robot Lập Trình', emoji: '🤖', art: 'robot', badge: 'TRÍ TUỆ',
+    desc: 'Xếp thẻ lệnh Đi, Rẽ, Bật đèn và vòng lặp 🔁 để chú robot nhặt pin, né hồ nước rồi về trạm sạc. Làm quen tư duy lập trình qua 16 màn.',
+    chips: ['🤏 Chụm tay', '🖱 Chuột / chạm', '💻 Lập trình'] },
   { url: '/mach-nuoc/', title: 'Mạch Nước', emoji: '💧', art: 'pipe', badge: 'TRÍ TUỆ',
     desc: 'Xoay các đoạn máng đá dẫn nước từ giếng về ruộng lúa khô. 24 màn, bịt kín mọi lối rò, xoay càng ít càng nhiều sao!',
     chips: ['🤏 Chụm tay', '🖱 Chuột / chạm', '🧠 Tư duy'] },
@@ -100,6 +103,14 @@ const GAMES = [
 ];
 
 const ART = {
+  robot(g, w, h) {
+    g.fillStyle = '#2b3440'; g.fillRect(0, 0, w, h); const t = 40, ox = w / 2 - t * 3, oy = h * 0.2;
+    for (let y = 0; y < 3; y++) for (let x = 0; x < 6; x++) { g.fillStyle = (x + y) % 2 ? '#9aa3a8' : '#a5aeb3'; g.fillRect(ox + x * t, oy + y * t, t - 1, t - 1); }
+    g.fillStyle = '#1976d2'; g.fillRect(ox + 2 * t, oy, t - 1, t * 2 - 1); g.fillStyle = '#a8743f'; g.fillRect(ox + 4 * t, oy + t, t - 1, t - 1); g.strokeStyle = '#6d4520'; g.lineWidth = 3; g.strokeRect(ox + 4 * t + 3, oy + t + 3, t - 7, t - 7);
+    g.fillStyle = '#b0bec5'; g.beginPath(); g.arc(ox + t * 0.5, oy + t * 2.5, t * 0.32, 0, Math.PI * 2); g.fill(); g.fillStyle = '#4dd0e1'; g.fillRect(ox + t * 0.6, oy + t * 2.38, 6, 5); g.fillRect(ox + t * 0.6, oy + t * 2.55, 6, 5);
+    g.fillStyle = '#43a047'; g.fillRect(ox + t * 1.4, oy + t * 2.3, 8, 18); g.fillStyle = '#00bcd4'; g.beginPath(); g.arc(ox + t * 5.5, oy + t * 2.5, 14, 0, Math.PI * 2); g.fill();
+    const cards = [['#43a047', '⬆'], ['#1e88e5', '↶'], ['#8e24aa', '🔁'], ['#f9a825', '💡']]; cards.forEach(([c, ic], i) => { g.fillStyle = c; g.fillRect(w / 2 - 92 + i * 48, h * 0.8, 40, 30); g.fillStyle = '#fff'; g.font = '18px sans-serif'; g.textAlign = 'center'; g.fillText(ic, w / 2 - 72 + i * 48, h * 0.8 + 22); });
+  },
   pipe(g, w, h) {
     g.fillStyle = '#5e8f37'; g.fillRect(0, 0, w, h); g.fillStyle = '#8d6b48'; g.fillRect(w * 0.18, h * 0.12, w * 0.62, h * 0.76);
     const p = () => { g.beginPath(); g.moveTo(w * 0.05, h * 0.62); g.lineTo(w * 0.3, h * 0.62); g.arcTo(w * 0.42, h * 0.62, w * 0.42, h * 0.45, h * 0.15); g.lineTo(w * 0.42, h * 0.38); g.arcTo(w * 0.42, h * 0.28, w * 0.55, h * 0.28, h * 0.1); g.lineTo(w * 0.85, h * 0.28); };
@@ -235,6 +246,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🤖 Robot Lập Trình', url: '/robot-lap-trinh/', rows: (readJSON('rl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '💧 Mạch Nước', url: '/mach-nuoc/', rows: (readJSON('mn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏎️ Đua Xe · Vòng Đồng Xanh', url: '/dua-xe/', rows: (dx.t0 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
   { title: '🏎️ Đua Xe · Đèo Đồi Thông', url: '/dua-xe/', rows: (dx.t1 || []).map(e => [e.n + ' · về thứ ' + e.p, fmtT(e.s)]) },
