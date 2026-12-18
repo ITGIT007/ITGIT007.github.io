@@ -73,6 +73,18 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/tham-tu-vuon-thu/', title: 'Thám Tử Vườn Thú', emoji: '🕵️', art: 'zoo', badge: 'TRÍ TUỆ',
+    desc: 'Các con vật xổng chuồng! Đọc manh mối trong sổ tay thám tử, suy luận và đưa từng con về đúng chuồng. 15 vụ án từ dễ đến khó.',
+    chips: ['🔍 Suy luận', '🐾 15 vụ án', '📝 Manh mối'] },
+  { url: '/xep-hang-len-tau/', title: 'Xếp Hàng Lên Tàu', emoji: '🚢', art: 'ship', badge: 'TRÍ TUỆ',
+    desc: 'Điều khiển cần cẩu xếp container kín boong tàu. Xoay khối cho vừa, cân hàng nặng hai mạn để tàu không nghiêng rồi kéo còi ra khơi!',
+    chips: ['🏗️ Ghép hình', '⚖️ Cân bằng', '🚢 14 con tàu'] },
+  { url: '/cho-que/', title: 'Chợ Quê Tính Nhẩm', emoji: '🧺', art: 'market', badge: 'TRÍ TUỆ',
+    desc: 'Trông sạp hàng ngoài chợ: tính tổng tiền rau quả, nhận tiền của khách và thối lại đúng, nhanh, ít tờ nhất. 10 phiên chợ.',
+    chips: ['🧮 Tính nhẩm', '💵 Thối tiền', '🥭 16 mặt hàng'] },
+  { url: '/den-long-guong/', title: 'Đèn Lồng Gương', emoji: '🏮', art: 'lantern', badge: 'TRÍ TUỆ',
+    desc: 'Đêm phố cổ: xoay những tấm gương đồng để dẫn tia sáng thắp đúng màu từng chiếc đèn lồng. 18 màn đố vui ánh sáng.',
+    chips: ['🪞 Xoay gương', '💡 Phản xạ', '🏮 18 màn'] },
   { url: '/am-nhac-ban-tay/', title: 'Âm Nhạc Bằng Tay', emoji: '🎵', art: 'music', badge: 'SÁNG TẠO',
     desc: 'Chơi piano, mộc cầm, đàn tranh và bộ trống bằng hai bàn tay trước camera. Thu âm bản nhạc của bạn, bật nhịp nền, hoặc thử tài nốt rơi với 5 bài hát!',
     chips: ['✋ Hai tay', '🎹 4 nhạc cụ', '🎵 Nốt rơi'] },
@@ -115,6 +127,29 @@ const GAMES = [
 ];
 
 const ART = {
+  zoo(g, w, h) {
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#bfe3f2'); bg.addColorStop(1, '#7aa05a'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    const cw = w / 3.6; for (let i = 0; i < 3; i++) { const x = w * 0.08 + i * (cw + w * 0.04), y = h * 0.18; g.fillStyle = '#c9b48a'; g.fillRect(x, y, cw, h * 0.5); g.font = `${cw * 0.6}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['🦁', '🐘', '🦒'][i], x + cw / 2, y + h * 0.27); g.strokeStyle = '#37474f'; g.lineWidth = 3; for (let k = 1; k < 6; k++) { g.beginPath(); g.moveTo(x + cw * k / 6, y); g.lineTo(x + cw * k / 6, y + h * 0.5); g.stroke(); } }
+    g.fillStyle = '#f4ecd4'; g.save(); g.translate(w * 0.62, h * 0.78); g.rotate(-0.06); g.fillRect(-w * 0.3, -h * 0.12, w * 0.6, h * 0.24); g.fillStyle = '#2e7d32'; g.font = `600 ${h * 0.08}px "Comic Sans MS", cursive`; g.fillText('✔ Sư tử ở chuồng số 1', 0, 0); g.restore(); g.font = `${h * 0.3}px "Segoe UI Emoji", sans-serif`; g.fillText('🔍', w * 0.18, h * 0.8);
+  },
+  ship(g, w, h) {
+    g.fillStyle = '#1d5c75'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(255,255,255,0.12)'; g.lineWidth = 2; for (let i = 0; i < 10; i++) { g.beginPath(); g.moveTo((i * 53) % w, (i * 37) % h); g.lineTo((i * 53) % w + 30, (i * 37) % h); g.stroke(); }
+    const sx = w * 0.22, sw = w * 0.56, sy = h * 0.12, sh = h * 0.8; g.save(); g.translate(w / 2, h / 2); g.rotate(0.06); g.translate(-w / 2, -h / 2); g.fillStyle = '#a52a2a'; g.beginPath(); g.moveTo(sx, sy + sh * 0.3); g.quadraticCurveTo(sx, sy, w / 2, sy - 6); g.quadraticCurveTo(sx + sw, sy, sx + sw, sy + sh * 0.3); g.lineTo(sx + sw, sy + sh); g.lineTo(sx, sy + sh); g.fill();
+    const cs = sw / 5; const C = ['#c0392b', '#1f6fb2', '#e67e22', '#2e8b57', '#b7950b', '#8e44ad']; for (let r = 0; r < 3; r++) for (let c2 = 0; c2 < 4; c2++) { g.fillStyle = C[(r * 4 + c2) % 6]; g.fillRect(sx + cs * 0.5 + c2 * cs + 1, sy + sh * 0.25 + r * cs * 0.9, cs - 2, cs * 0.9 - 2); } g.fillStyle = '#eceff1'; g.fillRect(sx + sw * 0.2, sy + sh * 0.82, sw * 0.6, sh * 0.12); g.restore();
+    g.strokeStyle = '#263238'; g.lineWidth = 2; g.beginPath(); g.moveTo(w * 0.85, 0); g.lineTo(w * 0.85, h * 0.3); g.stroke(); g.fillStyle = '#2e8b57'; g.fillRect(w * 0.78, h * 0.3, w * 0.14, h * 0.12);
+  },
+  market(g, w, h) {
+    g.fillStyle = '#efe0b8'; g.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { g.fillStyle = i % 2 ? '#f5f0e6' : '#2a5d9a'; g.fillRect(i * w / 12, 0, w / 12 + 1, h * 0.16); }
+    g.fillStyle = '#7b4a26'; g.fillRect(0, h * 0.55, w, h * 0.45); g.fillStyle = '#3f8f3a'; g.beginPath(); g.ellipse(w / 2, h * 0.6, w * 0.46, h * 0.12, 0, 0, Math.PI * 2); g.fill();
+    g.font = `${h * 0.2}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; ['🥭', '🍉', '🌽', '🥬'].forEach((e, i) => g.fillText(e, w * (0.2 + i * 0.2), h * 0.55)); g.font = `${h * 0.3}px "Segoe UI Emoji", sans-serif`; g.fillText('👵', w * 0.5, h * 0.33);
+    [['#4caf50', '100.000'], ['#e05c8a', '50.000'], ['#3b6fb6', '20.000']].forEach(([c2, t], i) => { g.save(); g.translate(w * (0.3 + i * 0.2), h * 0.84); g.rotate(-0.1 + i * 0.1); g.fillStyle = c2; g.fillRect(-w * 0.1, -h * 0.07, w * 0.2, h * 0.14); g.fillStyle = 'rgba(0,0,0,0.6)'; g.font = `800 ${h * 0.065}px "Segoe UI", sans-serif`; g.fillText(t, 0, 1); g.restore(); });
+  },
+  lantern(g, w, h) {
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#0c1030'); bg.addColorStop(1, '#2a2350'); g.fillStyle = bg; g.fillRect(0, 0, w, h); g.fillStyle = '#d9b26f'; g.fillRect(0, h * 0.55, w, h * 0.45); g.fillStyle = '#7a3b1e'; g.fillRect(0, h * 0.5, w, h * 0.06);
+    g.strokeStyle = '#ffe9a8'; g.lineWidth = 4; g.shadowColor = '#ffd54f'; g.shadowBlur = 14; g.beginPath(); g.moveTo(0, h * 0.75); g.lineTo(w * 0.4, h * 0.75); g.lineTo(w * 0.4, h * 0.3); g.lineTo(w * 0.75, h * 0.3); g.stroke(); g.shadowBlur = 0;
+    g.fillStyle = '#b8860b'; for (const [x, y] of [[0.4, 0.75], [0.4, 0.3]]) { g.save(); g.translate(w * x, h * y); g.rotate(Math.PI / 4); g.fillRect(-h * 0.08, -3, h * 0.16, 6); g.restore(); }
+    [['#c8102e', 0.8, 0.3], ['#f2a900', 0.15, 0.25], ['#2e7d32', 0.72, 0.72]].forEach(([c2, x, y], i) => { const r = g.createRadialGradient(w * x, h * y, 2, w * x, h * y, h * 0.25); r.addColorStop(0, i === 0 ? c2 + 'aa' : c2 + '33'); r.addColorStop(1, c2 + '00'); g.fillStyle = r; g.fillRect(0, 0, w, h); g.fillStyle = c2; g.beginPath(); g.ellipse(w * x, h * y, h * 0.07, h * 0.1, 0, 0, Math.PI * 2); g.fill(); g.fillStyle = '#3e2723'; g.fillRect(w * x - h * 0.04, h * y - h * 0.12, h * 0.08, h * 0.025); });
+  },
   music(g, w, h) {
     const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#12062a'); bg.addColorStop(1, '#4a1a78'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
     ['#ff80ab', '#80deea', '#ffd54f'].forEach((c, i) => { g.fillStyle = c + '33'; g.beginPath(); g.moveTo(w * (0.2 + i * 0.3) - 4, 0); g.lineTo(w * (0.2 + i * 0.3) + 4, 0); g.lineTo(w * (0.1 + i * 0.35) + 50, h); g.lineTo(w * (0.1 + i * 0.35) - 50, h); g.fill(); });
@@ -286,6 +321,10 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🕵️ Thám Tử Vườn Thú', url: '/tham-tu-vuon-thu/', rows: (readJSON('tttvt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🚢 Xếp Hàng Lên Tàu', url: '/xep-hang-len-tau/', rows: (readJSON('xhlt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🧺 Chợ Quê Tính Nhẩm', url: '/cho-que/', rows: (readJSON('cqtn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🏮 Đèn Lồng Gương', url: '/den-long-guong/', rows: (readJSON('dlg_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🎵 Âm Nhạc Bằng Tay', url: '/am-nhac-ban-tay/', rows: (readJSON('anbt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏙️ Thành Phố Nhỏ', url: '/thanh-pho-nho/', rows: (readJSON('tpn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' dân']) },
   { title: '🏮 Họa Sĩ Bóng Đổ', url: '/hoa-si-bong/', rows: (readJSON('hsb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
