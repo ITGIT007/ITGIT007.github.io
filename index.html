@@ -73,6 +73,12 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/am-nhac-ban-tay/', title: 'Âm Nhạc Bằng Tay', emoji: '🎵', art: 'music', badge: 'SÁNG TẠO',
+    desc: 'Chơi piano, mộc cầm, đàn tranh và bộ trống bằng hai bàn tay trước camera. Thu âm bản nhạc của bạn, bật nhịp nền, hoặc thử tài nốt rơi với 5 bài hát!',
+    chips: ['✋ Hai tay', '🎹 4 nhạc cụ', '🎵 Nốt rơi'] },
+  { url: '/thanh-pho-nho/', title: 'Thành Phố Nhỏ', emoji: '🏙️', art: 'city', badge: 'SÁNG TẠO',
+    desc: 'Làm thị trưởng: làm đường, cầu, nhà ở, điện, nước, trường học, công viên… Dân dọn đến, nhà lên chung cư, ngày đêm luân phiên, dập hỏa hoạn!',
+    chips: ['🤏 Chụm để xây', '🏗️ 10 công trình', '🌙 Ngày đêm'] },
   { url: '/hoa-si-bong/', title: 'Họa Sĩ Bóng Đổ', emoji: '🏮', art: 'shadow', badge: 'SÁNG TẠO',
     desc: 'Ghép các mảnh gỗ sau màn giấy dó dưới ánh đèn dầu để bóng hiện ra ngôi nhà, con cá, con thuyền, lâu đài... Xoay mảnh, ghép khít là bóng hóa thành tranh màu!',
     chips: ['🤏 Kéo – xoay', '🧩 10 hình', '🎨 Không gian'] },
@@ -109,6 +115,20 @@ const GAMES = [
 ];
 
 const ART = {
+  music(g, w, h) {
+    const bg = g.createLinearGradient(0, 0, 0, h); bg.addColorStop(0, '#12062a'); bg.addColorStop(1, '#4a1a78'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
+    ['#ff80ab', '#80deea', '#ffd54f'].forEach((c, i) => { g.fillStyle = c + '33'; g.beginPath(); g.moveTo(w * (0.2 + i * 0.3) - 4, 0); g.lineTo(w * (0.2 + i * 0.3) + 4, 0); g.lineTo(w * (0.1 + i * 0.35) + 50, h); g.lineTo(w * (0.1 + i * 0.35) - 50, h); g.fill(); });
+    const ky = h * 0.6, n = 10, kw = w / n; for (let i = 0; i < n; i++) { g.fillStyle = i === 3 ? '#f8bbd0' : '#fafafa'; g.fillRect(i * kw + 1, ky, kw - 2, h - ky); } for (let i = 0; i < n - 1; i++) if ([0, 1, 3, 4, 5].includes(i % 7)) { g.fillStyle = '#111'; g.fillRect((i + 1) * kw - kw * 0.3, ky, kw * 0.6, (h - ky) * 0.6); }
+    g.font = `${h * 0.22}px "Segoe UI Symbol", sans-serif`; g.textAlign = 'center'; ['♪', '♫', '♬'].forEach((t, i) => { g.fillStyle = ['#ff80ab', '#80deea', '#ffd54f'][i]; g.fillText(t, w * (0.25 + i * 0.25), h * (0.32 + (i % 2) * 0.12)); });
+  },
+  city(g, w, h) {
+    g.fillStyle = '#6fa84a'; g.fillRect(0, 0, w, h); g.fillStyle = '#3b8fd0'; g.fillRect(w * 0.12, 0, w * 0.1, h); g.fillStyle = '#4a4d52'; g.fillRect(0, h * 0.55, w, h * 0.1); g.fillRect(w * 0.6, 0, w * 0.07, h); g.fillStyle = '#6d4c41'; g.fillRect(w * 0.12, h * 0.55, w * 0.1, h * 0.1);
+    g.strokeStyle = '#f4e27a'; g.setLineDash([6, 5]); g.beginPath(); g.moveTo(0, h * 0.6); g.lineTo(w, h * 0.6); g.stroke(); g.setLineDash([]);
+    const b = (x, y, bw, bh, c) => { g.fillStyle = 'rgba(0,0,0,0.25)'; g.fillRect(x + 3, y + 3, bw, bh); g.fillStyle = c; g.fillRect(x, y, bw, bh); g.fillStyle = '#9fd3f5'; for (let yy = y + 5; yy < y + bh - 6; yy += 9) for (let xx = x + 4; xx < x + bw - 5; xx += 8) g.fillRect(xx, yy, 4, 5); };
+    b(w * 0.7, h * 0.08, w * 0.09, h * 0.42, '#cfd8dc'); b(w * 0.82, h * 0.18, w * 0.1, h * 0.32, '#90caf9'); b(w * 0.42, h * 0.22, w * 0.1, h * 0.28, '#ffcc80'); b(w * 0.72, h * 0.7, w * 0.12, h * 0.22, '#a1887f');
+    g.fillStyle = '#c0392b'; for (const x of [0.28, 0.4]) { g.fillStyle = '#f3e5c8'; g.fillRect(w * x, h * 0.75, w * 0.08, h * 0.12); g.fillStyle = '#c0392b'; g.beginPath(); g.moveTo(w * x - 3, h * 0.75); g.lineTo(w * (x + 0.04), h * 0.66); g.lineTo(w * (x + 0.08) + 3, h * 0.75); g.fill(); }
+    g.fillStyle = '#2e6b2a'; for (const [x, y] of [[0.05, 0.2], [0.3, 0.15], [0.05, 0.8], [0.55, 0.85]]) { g.beginPath(); g.arc(w * x, h * y, h * 0.06, 0, Math.PI * 2); g.fill(); }
+  },
   shadow(g, w, h) {
     const bg = g.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.7); bg.addColorStop(0, '#4a3020'); bg.addColorStop(1, '#140b05'); g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const px = w * 0.2, py = h * 0.1, pw = w * 0.6, ph = h * 0.75, pg = g.createRadialGradient(w / 2, h * 0.55, 5, w / 2, h / 2, pw * 0.7); pg.addColorStop(0, '#fff3d6'); pg.addColorStop(1, '#c9a66b'); g.fillStyle = pg; g.fillRect(px, py, pw, ph); g.strokeStyle = '#d8c070'; g.lineWidth = 6; g.strokeRect(px, py, pw, ph);
@@ -266,6 +286,8 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🎵 Âm Nhạc Bằng Tay', url: '/am-nhac-ban-tay/', rows: (readJSON('anbt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🏙️ Thành Phố Nhỏ', url: '/thanh-pho-nho/', rows: (readJSON('tpn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' dân']) },
   { title: '🏮 Họa Sĩ Bóng Đổ', url: '/hoa-si-bong/', rows: (readJSON('hsb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚖️ Cân Thăng Bằng', url: '/can-thang-bang/', rows: (readJSON('ctb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🤖 Robot Lập Trình', url: '/robot-lap-trinh/', rows: (readJSON('rl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
