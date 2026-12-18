@@ -6,64 +6,94 @@
 <meta name="theme-color" content="#1e2a4a">
 <title>Góc Game Cử Chỉ – Chơi game bằng bàn tay</title>
 <meta name="description" content="Tuyển tập game điều khiển bằng cử chỉ tay qua camera: Đào Vàng 2, Chém Hoa Quả và nhiều game khác.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1b2340; --gold:#ffd54f; }
+  :root { --ink:#141d38; --panel:#1d2850; --line:rgba(255,255,255,.12); --gold:#ffd54f; --txt:#e9edff; --mute:#a9b4e0;
+    --tri:#4fc3f7; --sang:#f48fb1; --van:#aed581; --new:#ff5252; }
   * { box-sizing:border-box; }
-  html, body { margin:0; min-height:100%; font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:#fff;
-    background: radial-gradient(1200px 600px at 20% -10%, #3d5aa8 0%, transparent 60%), radial-gradient(900px 500px at 100% 0%, #7a3d8f 0%, transparent 55%), linear-gradient(#1e2a4a, #121a30); background-attachment:fixed; }
-  header { text-align:center; padding:max(28px, env(safe-area-inset-top)) 16px 10px; }
-  .logo { font-size:clamp(34px, 7vw, 58px); font-weight:900; letter-spacing:1px; margin:0; background:linear-gradient(#fff59d, #ffb300); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 4px 0 rgba(0,0,0,.35)); }
-  .tag { margin:6px 0 0; color:#cfd8ff; font-size:clamp(15px, 2.6vw, 19px); }
-  .wave { display:inline-block; animation:wave 1.6s ease-in-out infinite; transform-origin:70% 80%; }
+  html, body { margin:0; min-height:100%; font-family:"Segoe UI", system-ui, -apple-system, Roboto, sans-serif; color:var(--txt);
+    background: radial-gradient(900px 480px at 15% -12%, #3b56a3 0%, transparent 62%), radial-gradient(700px 420px at 100% -5%, #6c3a86 0%, transparent 58%), linear-gradient(#1b2647, #10172c); background-attachment:fixed; }
+  a { color:inherit; }
+  header { max-width:1180px; margin:0 auto; padding:max(18px, env(safe-area-inset-top)) 16px 4px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .logo { font-family:"Baloo 2", "Segoe UI", sans-serif; font-size:clamp(28px, 5vw, 44px); line-height:1; font-weight:800; margin:0; background:linear-gradient(#fff59d, #ffb300); -webkit-background-clip:text; background-clip:text; color:transparent; filter:drop-shadow(0 3px 0 rgba(0,0,0,.35)); }
+  .tag { margin:0; color:var(--mute); font-size:15px; flex:1; min-width:220px; }
+  .wave { display:inline-block; animation:wave 2.4s ease-in-out 2; transform-origin:70% 80%; }
   @keyframes wave { 0%,60%,100% { transform:rotate(0) } 15% { transform:rotate(16deg) } 30% { transform:rotate(-10deg) } 45% { transform:rotate(12deg) } }
-  main { max-width:1100px; margin:0 auto; padding:18px 16px 40px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:20px; }
-  .card { position:relative; display:flex; flex-direction:column; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14); border-radius:22px; overflow:hidden; text-decoration:none; color:inherit; box-shadow:0 10px 30px rgba(0,0,0,.35); transition:transform .18s, box-shadow .18s, border-color .18s; }
-  .card:hover, .card:focus-visible { transform:translateY(-6px) scale(1.015); box-shadow:0 18px 40px rgba(0,0,0,.45); border-color:rgba(255,213,79,.6); outline:none; }
+  .bar { position:sticky; top:0; z-index:5; padding:10px 0; background:linear-gradient(#152043f2 70%, #15204300); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); }
+  .filters { max-width:1180px; margin:0 auto; padding:0 16px; display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+  .filters::-webkit-scrollbar { display:none; }
+  .f { flex:none; font:700 14.5px "Segoe UI", sans-serif; color:var(--txt); background:rgba(255,255,255,.08); border:1px solid var(--line); border-radius:999px; padding:8px 14px; cursor:pointer; display:flex; align-items:center; gap:6px; }
+  .f b { font-size:12px; background:rgba(255,255,255,.14); border-radius:999px; padding:1px 7px; }
+  .f[aria-pressed="true"] { background:var(--gold); color:#2a1700; border-color:var(--gold); }
+  .f[aria-pressed="true"] b { background:rgba(0,0,0,.12); }
+  .f:focus-visible, .card:focus-visible, summary:focus-visible, select:focus-visible { outline:3px solid #fff; outline-offset:2px; }
+  main { max-width:1180px; margin:0 auto; padding:6px 16px 32px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:16px; }
+  .card { position:relative; display:flex; flex-direction:column; background:var(--panel); border:1px solid var(--line); border-radius:18px; overflow:hidden; text-decoration:none; box-shadow:0 6px 18px rgba(0,0,0,.3); transition:transform .15s, border-color .15s; }
+  .card::before { content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--c); z-index:1; }
+  .card:hover { transform:translateY(-4px); border-color:var(--c); }
+  .card[hidden] { display:none; }
   .thumb { width:100%; aspect-ratio:16/10; display:block; background:#000; }
-  .body { padding:14px 16px 16px; display:flex; flex-direction:column; gap:8px; flex:1; }
-  .title { font-size:22px; font-weight:800; margin:0; }
-  .desc { margin:0; color:#d7defa; font-size:15px; line-height:1.45; flex:1; }
-  .chips { display:flex; flex-wrap:wrap; gap:6px; }
-  .chip { font-size:12.5px; font-weight:700; padding:4px 9px; border-radius:999px; background:rgba(255,255,255,.12); color:#e8ecff; }
-  .play { margin-top:4px; align-self:flex-start; padding:10px 18px; border-radius:12px; font-weight:800; font-size:16px; color:#2a1700; background:linear-gradient(#ffe082, #ffb300); box-shadow:0 4px 0 #a86c00; }
-  .badge { position:absolute; top:12px; left:12px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; background:#ff5252; color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.4); }
-  .soon { border-style:dashed; justify-content:center; align-items:center; text-align:center; min-height:260px; color:#b8c2ea; cursor:default; }
-  .soon:hover { transform:none; box-shadow:0 10px 30px rgba(0,0,0,.35); border-color:rgba(255,255,255,.14); }
-  .soon .big { font-size:54px; }
-  .tips { margin-top:28px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:14px 18px; color:#d7defa; font-size:15px; line-height:1.55; }
-  .tips h3 { margin:0 0 6px; color:var(--gold); font-size:17px; }
-  .tips ul { margin:0; padding-left:20px; }
-  footer { text-align:center; color:#8f9ac4; font-size:13px; padding:0 16px 30px; }
-  .lbsec { margin-top:28px; background:rgba(0,0,0,.25); border:1px solid rgba(255,255,255,.1); border-radius:18px; padding:14px 18px; }
-  .lbsec h3 { margin:0 0 10px; color:var(--gold); font-size:18px; }
-  .lbgrid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
-  .lbcol h4 { margin:0 0 6px; font-size:15px; color:#fff; }
-  .lbcol table { width:100%; border-collapse:collapse; font-size:14px; color:#d7defa; }
-  .lbcol td { padding:4px 6px; border-bottom:1px solid rgba(255,255,255,.08); }
-  .lbcol td:last-child { text-align:right; color:var(--gold); font-weight:700; }
-  .lbcol .empty { color:#9aa6d6; font-size:14px; margin:4px 0; }
-  .lbnote { margin:10px 0 0; font-size:12.5px; color:#9aa6d6; }
+  .play-ic { position:absolute; right:10px; top:10px; z-index:2; width:40px; height:40px; border-radius:50%; background:rgba(255,213,79,.95); color:#2a1700; display:grid; place-items:center; font-size:16px; box-shadow:0 3px 0 #a86c00; opacity:0; transform:scale(.8); transition:.15s; }
+  .card:hover .play-ic, .card:focus-visible .play-ic { opacity:1; transform:none; }
+  .body { padding:10px 12px 12px; display:flex; flex-direction:column; gap:6px; flex:1; }
+  .title { font-family:"Baloo 2", "Segoe UI", sans-serif; font-size:19px; line-height:1.15; font-weight:700; margin:0; }
+  .desc { margin:0; color:var(--mute); font-size:13.5px; line-height:1.45; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .meta { margin-top:auto; display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:12px; font-weight:700; }
+  .cat { color:var(--c); }
+  .skill { color:#cfd6f6; background:rgba(255,255,255,.08); border-radius:999px; padding:2px 8px; }
+  .badge { position:absolute; top:10px; left:10px; z-index:2; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--new); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  .extra { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-top:26px; align-items:start; }
+  .box { background:rgba(0,0,0,.22); border:1px solid var(--line); border-radius:16px; padding:12px 16px; }
+  .box h3 { margin:0; font-size:17px; color:var(--gold); font-family:"Baloo 2", "Segoe UI", sans-serif; }
+  .lbhead { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+  select { font:600 14px "Segoe UI", sans-serif; color:var(--txt); background:#26325f; border:1px solid var(--line); border-radius:10px; padding:7px 10px; max-width:100%; }
+  table { width:100%; border-collapse:collapse; font-size:14.5px; }
+  td { padding:6px 4px; border-bottom:1px solid rgba(255,255,255,.07); }
+  td:first-child { width:34px; text-align:center; } td:last-child { text-align:right; color:var(--gold); font-weight:700; white-space:nowrap; }
+  .empty { color:var(--mute); font-size:14px; margin:6px 0; }
+  .lbnote { margin:8px 0 0; font-size:12px; color:#8592c4; }
+  details summary { cursor:pointer; list-style:none; display:flex; justify-content:space-between; align-items:center; }
+  details summary::-webkit-details-marker { display:none; }
+  details summary::after { content:"＋"; color:var(--mute); font-weight:700; }
+  details[open] summary::after { content:"－"; }
+  details ul { margin:10px 0 2px; padding-left:20px; color:#d0d7f5; font-size:14.5px; line-height:1.55; }
+  footer { text-align:center; color:#7f8bbd; font-size:12.5px; padding:0 16px 26px; }
+  @media (max-width:640px) {
+    .tag { font-size:13.5px; }
+    .grid { grid-template-columns:1fr 1fr; gap:10px; }
+    .card { border-radius:14px; }
+    .body { padding:8px 9px 10px; gap:4px; }
+    .title { font-size:15.5px; }
+    .desc, .skill { display:none; }
+    .badge { top:6px; left:6px; font-size:10.5px; padding:2px 7px; }
+    .play-ic { display:none; }
+    .extra { grid-template-columns:1fr; }
+  }
+  @media (prefers-reduced-motion:reduce) { .wave { animation:none; } .card, .play-ic { transition:none; } }
 </style>
 </head>
 <body>
 <header>
-  <h1 class="logo">GÓC GAME CỬ CHỈ</h1>
-  <p class="tag"><span class="wave">✋</span> Chơi game bằng bàn tay qua camera – hoặc chuột, chạm trên điện thoại</p>
+  <h1 class="logo">Góc Game Cử Chỉ</h1>
+  <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
 </header>
+<nav class="bar" aria-label="Lọc game"><div class="filters" id="filters"></div></nav>
 <main>
   <div class="grid" id="grid"></div>
-  <section class="lbsec"><h3>🏆 Bảng xếp hạng</h3><div class="lbgrid" id="lbgrid"></div><p class="lbnote">Điểm được lưu trên trình duyệt của máy này.</p></section>
-  <div class="tips">
-    <h3>💡 Mẹo chơi bằng camera</h3>
-    <ul>
-      <li>Khi trình duyệt hỏi, hãy bấm <b>Cho phép</b> dùng camera. Hình ảnh chỉ xử lý ngay trên máy bạn, không gửi đi đâu cả.</li>
-      <li>Ngồi cách camera khoảng 0,5–1 m, đủ ánh sáng, để cả bàn tay nằm trong khung hình.</li>
-      <li>Nên dùng Chrome hoặc Edge bản mới. Trên điện thoại cũng chơi được (dùng camera trước).</li>
-    </ul>
+  <div class="extra">
+    <section class="box"><div class="lbhead"><h3>🏆 Bảng xếp hạng</h3><select id="lbsel" aria-label="Chọn game"></select></div><div id="lbbody"></div><p class="lbnote">Điểm lưu trên trình duyệt của máy này.</p></section>
+    <details class="box" id="tips"><summary><h3>💡 Mẹo chơi bằng camera</h3></summary>
+      <ul>
+        <li>Khi trình duyệt hỏi, bấm <b>Cho phép</b> dùng camera. Hình ảnh chỉ xử lý trên máy bạn, không gửi đi đâu.</li>
+        <li>Ngồi cách camera 0,5–1 m, đủ ánh sáng, để cả bàn tay nằm trong khung hình.</li>
+        <li>Nên dùng Chrome hoặc Edge bản mới. Trên điện thoại dùng camera trước.</li>
+      </ul>
+    </details>
   </div>
 </main>
-<footer>Làm bằng HTML5 Canvas, Web Audio và MediaPipe · Chúc bạn chơi vui!</footer>
+<footer>Làm bằng HTML5 Canvas, Web Audio và MediaPipe. Chúc bạn chơi vui!</footer>
 
 <script>
 'use strict';
@@ -79,7 +109,7 @@ const GAMES = [
   { url: '/dong-ho-ga/', title: 'Đồng Hồ Ga Tàu', emoji: '🕐', art: 'clock', badge: 'MỚI',
     desc: 'Làm trưởng ga: kéo kim đồng hồ đúng giờ trên bảng để tàu xuất phát. Học giờ đúng, giờ rưỡi, giờ kém và tính giờ tàu tới nơi.',
     chips: ['🕐 Xem giờ', '🚆 25 ga', '⏱ Tính thời gian'] },
-  { url: '/cau-thang-domino/', title: 'Cầu Thang Đomino', emoji: '🁢', art: 'domino', badge: 'MỚI',
+  { url: '/cau-thang-domino/', title: 'Cầu Thang Đomino', emoji: '🔔', art: 'domino', badge: 'MỚI',
     desc: 'Đặt quân đomino thẳng, rẽ trái, rẽ phải, tách đôi vào chỗ trống rồi đẩy – chuỗi đổ lách cách tới rung chuông. Rèn tư duy nhân – quả.',
     chips: ['🔗 Nhân – quả', '🔔 24 màn', '🧩 Lập kế hoạch'] },
   { url: '/nha-kho/', title: 'Nhà Kho Phân Loại', emoji: '🏭', art: 'warehouse', badge: 'MỚI',
@@ -342,22 +372,6 @@ function half(g, x, y, r, rot, skin, flesh, top) {
   g.restore();
 }
 
-const grid = document.getElementById('grid');
-GAMES.forEach(gm => {
-  const a = document.createElement('a'); a.className = 'card'; a.href = gm.url;
-  a.innerHTML = `${gm.badge ? `<span class="badge">${gm.badge}</span>` : ''}<canvas class="thumb"></canvas><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="chips">${gm.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div><span class="play">▶ Chơi ngay</span></div>`;
-  grid.appendChild(a);
-  const cv = a.querySelector('canvas'); requestAnimationFrame(() => {
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = cv.clientWidth || 320, h = cv.clientHeight || 200;
-    cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
-    if (ART[gm.art]) ART[gm.art](g, w, h); else { g.fillStyle = '#334'; g.fillRect(0, 0, w, h); g.font = `${h * 0.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(gm.emoji, w / 2, h / 2); }
-  });
-});
-const soon = document.createElement('div'); soon.className = 'card soon';
-soon.innerHTML = '<div class="big">🎮</div><p class="desc" style="flex:0">Sắp có thêm game mới…</p>';
-grid.appendChild(soon);
-
-/* Bảng xếp hạng chung: đọc điểm mà các game đã lưu (cùng tên miền nên dùng chung localStorage) */
 function escH(s) { return String(s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
 function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } }
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
@@ -365,7 +379,7 @@ const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; 
 const BOARDS = [
   { title: '🌱 Vườn Rau Tính Toán', url: '/vuon-rau/', rows: (readJSON('vrtt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🕐 Đồng Hồ Ga Tàu', url: '/dong-ho-ga/', rows: (readJSON('dhgt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
-  { title: '🁢 Cầu Thang Đomino', url: '/cau-thang-domino/', rows: (readJSON('ctdm_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🔔 Cầu Thang Đomino', url: '/cau-thang-domino/', rows: (readJSON('ctdm_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏭 Nhà Kho Phân Loại', url: '/nha-kho/', rows: (readJSON('nkpl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🗺️ Bản Đồ Kho Báu', url: '/ban-do-kho-bau/', rows: (readJSON('bdkb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🕵️ Thám Tử Vườn Thú', url: '/tham-tu-vuon-thu/', rows: (readJSON('tttvt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -391,9 +405,37 @@ const BOARDS = [
   { title: '🍉 Chém Hoa Quả · 60 giây', url: '/chem-hoa-qua/', rows: (chq.timed || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
 ];
-document.getElementById('lbgrid').innerHTML = BOARDS.map(b => `<div class="lbcol"><h4>${b.title}</h4>${b.rows.length
-  ? `<table>${b.rows.slice(0, 5).map((r, i) => `<tr><td>${['🥇', '🥈', '🥉'][i] || i + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>`
-  : `<p class="empty">Chưa có ai – <a href="${b.url}" style="color:var(--gold)">chơi ngay</a> để ghi tên đầu tiên!</p>`}</div>`).join('');
+const CATS = { 'tri-tue': ['🧠', 'Trí tuệ', 'var(--tri)'], 'sang-tao': ['🎨', 'Sáng tạo', 'var(--sang)'], 'van-dong': ['🏃', 'Vận động', 'var(--van)'] };
+const catOf = gm => gm.badge === 'SÁNG TẠO' ? 'sang-tao' : (gm.badge === 'VẬN ĐỘNG' || !gm.badge) ? 'van-dong' : 'tri-tue';
+const grid = document.getElementById('grid');
+const cards = GAMES.map(gm => {
+  const cat = catOf(gm), [ci, cn, cc] = CATS[cat], isNew = gm.badge === 'MỚI';
+  const skill = (gm.chips.find(c => !/Chuột|Bàn tay|Cử chỉ|Ngón tay/.test(c)) || '');
+  const a = document.createElement('a'); a.className = 'card'; a.href = gm.url; a.dataset.cat = cat; a.dataset.new = isNew ? 1 : ''; a.style.setProperty('--c', cc);
+  a.innerHTML = `${isNew ? '<span class="badge">MỚI</span>' : ''}<canvas class="thumb" aria-hidden="true"></canvas><span class="play-ic" aria-hidden="true">▶</span><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="meta"><span class="cat">${ci} ${cn}</span>${skill ? `<span class="skill">${skill}</span>` : ''}</div></div>`;
+  a.title = gm.desc; grid.appendChild(a); return { a, gm };
+});
+function paint() {
+  for (const { a, gm } of cards) { if (a.hidden || a.dataset.painted) continue; const cv = a.querySelector('canvas'), w = cv.clientWidth, h = cv.clientHeight; if (!w) continue;
+    const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.scale(dpr, dpr);
+    if (ART[gm.art]) ART[gm.art](g, w, h); else { g.fillStyle = '#334'; g.fillRect(0, 0, w, h); g.font = `${h * 0.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(gm.emoji, w / 2, h / 2); }
+    a.dataset.painted = 1; }
+}
+const FILTERS = [['all', '🎮 Tất cả'], ['new', '✨ Mới'], ['tri-tue', '🧠 Trí tuệ'], ['sang-tao', '🎨 Sáng tạo'], ['van-dong', '🏃 Vận động']];
+const fbox = document.getElementById('filters');
+const match = (f, a) => f === 'all' || (f === 'new' ? !!a.dataset.new : a.dataset.cat === f);
+fbox.innerHTML = FILTERS.map(([f, n]) => `<button class="f" data-f="${f}" aria-pressed="false">${n} <b>${cards.filter(c => match(f, c.a)).length}</b></button>`).join('');
+function setFilter(f) { fbox.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(({ a }) => a.hidden = !match(f, a)); try { localStorage.setItem('home_filter', f); } catch (e) { } requestAnimationFrame(paint); }
+fbox.addEventListener('click', e => { const b = e.target.closest('.f'); if (b) setFilter(b.dataset.f); });
+let f0 = 'all'; try { f0 = localStorage.getItem('home_filter') || 'all'; } catch (e) { } if (!FILTERS.some(x => x[0] === f0)) f0 = 'all'; setFilter(f0);
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { cards.forEach(c => delete c.a.dataset.painted); paint(); }, 200); });
+// Bảng xếp hạng: chọn từng game
+const sel = document.getElementById('lbsel'), lbb = document.getElementById('lbbody');
+const order = BOARDS.map((b, i) => i).sort((x, y) => (BOARDS[y].rows.length > 0) - (BOARDS[x].rows.length > 0));
+sel.innerHTML = order.map(i => `<option value="${i}">${BOARDS[i].title}${BOARDS[i].rows.length ? '' : ' (trống)'}</option>`).join('');
+function showBoard(i) { const b = BOARDS[i]; lbb.innerHTML = b.rows.length ? `<table>${b.rows.slice(0, 5).map((r, k) => `<tr><td>${['🥇', '🥈', '🥉'][k] || k + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>` : `<p class="empty">Chưa có ai trong bảng này. <a href="${b.url}" style="color:var(--gold)">Chơi ngay</a> để ghi tên đầu tiên!</p>`; }
+sel.addEventListener('change', () => showBoard(+sel.value)); showBoard(order[0]);
+if (innerWidth >= 900) document.getElementById('tips').open = true;
 </script>
 </body>
 </html>
