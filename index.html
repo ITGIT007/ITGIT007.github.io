@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="dec4fa332220">
+<meta name="build" content="315cc233fcaa">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -335,6 +335,21 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/chinh-ta-nhanh-tay/', title: 'Chính Tả Nhanh Tay', emoji: '✍️', art: 'cta', badge: 'MỚI',
+    desc: 'Đọc câu có chỗ trống, di chuyển giỏ hứng từ viết đúng chính tả: s/x, ch/tr, l/n, r/d/gi, dấu hỏi và dấu ngã, an/ang, ac/at. Hứng nhầm có giải thích.',
+    chips: ['✍️ Chính tả', '🧺 Hứng chữ', '📝 24 màn'] },
+  { url: '/nha-cua-tu/', title: 'Nhà Của Từ', emoji: '🏠', art: 'nct', badge: 'MỚI',
+    desc: 'Đưa từ về đúng nhà: Sự vật, Hoạt động, Đặc điểm. Tìm từ được tô màu trong câu, xếp câu kể, câu hỏi, câu cảm và chọn dấu cuối câu.',
+    chips: ['🧸 Từ loại', '❓ Kiểu câu', '🃏 24 màn'] },
+  { url: '/bep-cua-ba/', title: 'Bếp Của Bà', emoji: '👵', art: 'bcb', badge: 'MỚI',
+    desc: 'Giúp bà cân gạo bằng ki-lô-gam và gam, đong nước bằng mi-li-lít và lít, đổi đơn vị, so sánh nặng nhẹ và đọc nhiệt kế để nấu chè.',
+    chips: ['⚖️ g, kg', '🫙 ml, l', '🌡️ Nhiệt độ'] },
+  { url: '/tho-moc-nhi/', title: 'Thợ Mộc Nhí', emoji: '🪚', art: 'tmn', badge: 'MỚI',
+    desc: 'Dùng thước đo gỗ theo xăng-ti-mét và mi-li-mét, đo khi gỗ không đặt ở vạch 0, cưa gỗ đúng độ dài và tính chu vi hàng rào vườn rau.',
+    chips: ['📏 cm, mm', '🪚 Cưa gỗ', '🌿 Chu vi'] },
+  { url: '/nha-khoa-hoc-nhi/', title: 'Nhà Khoa Học Nhí', emoji: '🔬', art: 'nkhn', badge: 'MỚI',
+    desc: 'Chạm vào đúng bộ phận của cây, của cá và chim; tìm hiểu cơ quan tiêu hóa, tim, não, thần kinh; phương hướng, Mặt Trời và Trái Đất.',
+    chips: ['🌱 Cây, con vật', '❤️ Cơ thể em', '🧭 Phương hướng'] },
   { url: '/may-tinh-cua-be/', title: 'Tự Lắp Máy Tính', emoji: '💻', art: 'pc', badge: 'MỚI',
     desc: 'Đi cửa hàng xem mỗi bộ phận làm gì rồi trả tiền mua: bộ xử lý, bộ nhớ, ổ cứng, màn hình, bàn phím, chuột. Về nhà lắp ráp, cắm dây, bật máy, sửa máy hỏng, tập gõ chữ, vẽ tranh, lên mạng an toàn và ra lệnh cho rùa vẽ hình.',
     chips: ['💻 Bộ phận máy tính', '💵 Trả tiền', '🐢 Lập trình'] },
@@ -428,6 +443,19 @@ const GAMES = [
 ];
 
 const ART = {
+  cta(g, w, h) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4f9fe0'); gr.addColorStop(0.72, '#9fd3f7'); gr.addColorStop(0.72, '#7cb342'); gr.addColorStop(1, '#558b2f'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    const fs = Math.min(w, h) * 0.13; g.font = `800 ${fs}px "Baloo 2", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; [['xanh', 0.3, 0.25], ['sanh', 0.7, 0.42], ['sạch', 0.42, 0.55]].forEach(([t, x, y]) => { const tw = g.measureText(t).width + 20; g.fillStyle = '#fffde7'; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(w * x - tw / 2, h * y - fs * 0.75, tw, fs * 1.5, fs * 0.75); g.fill(); g.stroke(); g.fillStyle = '#2a1d14'; g.fillText(t, w * x, h * y); });
+    g.fillStyle = '#8d6e63'; g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.36, h * 0.74); g.lineTo(w * 0.64, h * 0.74); g.lineTo(w * 0.6, h * 0.92); g.lineTo(w * 0.4, h * 0.92); g.closePath(); g.fill(); g.stroke(); },
+  nct(g, w, h) { g.fillStyle = '#6a4fb3'; g.fillRect(0, 0, w, h); const cols = ['#42a5f5', '#ef5350', '#66bb6a'], hw = w * 0.26; cols.forEach((c, i) => { const x = w * 0.06 + i * (hw + w * 0.05), y = h * 0.5; g.fillStyle = c; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.moveTo(x - 4, y); g.lineTo(x + hw / 2, y - h * 0.16); g.lineTo(x + hw + 4, y); g.closePath(); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.fillRect(x, y, hw, h * 0.4); g.strokeRect(x, y, hw, h * 0.4);
+    g.font = `${h * 0.16}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(['🧸', '🏃', '🌈'][i], x + hw / 2, y + h * 0.2); });
+    g.fillStyle = '#fffde7'; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(w * 0.3, h * 0.08, w * 0.4, h * 0.22, 10); g.fill(); g.stroke(); g.fillStyle = '#2a1d14'; g.font = `800 ${h * 0.12}px "Baloo 2", sans-serif`; g.fillText('chăm chỉ', w / 2, h * 0.19); },
+  bcb(g, w, h) { g.fillStyle = '#2f6f62'; g.fillRect(0, 0, w, h); const cx = w * 0.36, cy = h * 0.58, r = Math.min(w, h) * 0.28; g.fillStyle = '#e53935'; g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.beginPath(); g.roundRect(cx - r * 1.15, cy - r * 1.05, r * 2.3, r * 2.25, 14); g.fill(); g.stroke(); g.fillStyle = '#fff'; g.beginPath(); g.arc(cx, cy + r * 0.12, r * 0.9, 0, 7); g.fill(); g.stroke();
+    g.strokeStyle = '#d50000'; g.lineWidth = 3; g.beginPath(); g.moveTo(cx, cy + r * 0.12); g.lineTo(cx + r * 0.6, cy - r * 0.3); g.stroke(); g.font = `${r * 0.8}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText('🎃', cx, cy - r * 0.95);
+    const jx = w * 0.76, jy = h * 0.2, jw = w * 0.16, jh = h * 0.66; g.fillStyle = '#fff'; g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.fillRect(jx - jw / 2, jy, jw, jh); g.fillStyle = '#4fc3f7'; g.fillRect(jx - jw / 2, jy + jh * 0.4, jw, jh * 0.6); g.strokeRect(jx - jw / 2, jy, jw, jh); },
+  tmn(g, w, h) { g.fillStyle = '#5d4037'; g.fillRect(0, 0, w, h); const x0 = w * 0.08, rw = w * 0.84, y = h * 0.6, rh = h * 0.2; g.fillStyle = '#ffd54f'; g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.fillRect(x0, y, rw, rh); g.strokeRect(x0, y, rw, rh); g.lineWidth = 1.5; g.fillStyle = '#2a1d14'; g.font = `800 ${rh * 0.38}px "Baloo 2", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'top';
+    for (let k = 0; k <= 10; k++) { const x = x0 + 8 + k * (rw - 16) / 10; g.beginPath(); g.moveTo(x, y); g.lineTo(x, y + rh * 0.4); g.stroke(); g.fillText(k, x, y + rh * 0.45); } g.fillStyle = '#c08a55'; g.fillRect(x0 + 8, y - h * 0.16, (rw - 16) * 0.7, h * 0.14); g.lineWidth = 2.5; g.strokeRect(x0 + 8, y - h * 0.16, (rw - 16) * 0.7, h * 0.14);
+    g.font = `${h * 0.26}px "Segoe UI Emoji", sans-serif`; g.textBaseline = 'middle'; g.fillText('🪚', w * 0.72, h * 0.26); },
+  nkhn(g, w, h) { g.fillStyle = '#00796b'; g.fillRect(0, 0, w, h); g.font = `${Math.min(w, h) * 0.3}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; [['🌱', 0.2, 0.32], ['🐟', 0.5, 0.3], ['❤️', 0.8, 0.32], ['🧭', 0.32, 0.72], ['🌍', 0.68, 0.72]].forEach(([e, x, y]) => g.fillText(e, w * x, h * y)); },
   machine(g, w, h) {
     g.fillStyle = '#2a2f3a'; g.fillRect(0, 0, w, h); g.fillStyle = '#a1887f'; g.fillRect(w * 0.3, h * 0.25, w * 0.4, h * 0.5); g.strokeStyle = '#5d4037'; g.lineWidth = 4; g.strokeRect(w * 0.3, h * 0.25, w * 0.4, h * 0.5);
     g.font = `${h * 0.28}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⚙️', w * 0.5, h * 0.48); g.font = `900 ${h * 0.16}px "Segoe UI", sans-serif`; g.fillStyle = '#ffca28'; g.fillText('5', w * 0.15, h * 0.5); g.fillText('8', w * 0.85, h * 0.5); g.fillStyle = '#fff'; g.font = `800 ${h * 0.11}px "Segoe UI", sans-serif`; g.fillText('?', w * 0.5, h * 0.17);
@@ -676,6 +704,11 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '✍️ Chính Tả Nhanh Tay', url: '/chinh-ta-nhanh-tay/', rows: (readJSON('ctnt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🏠 Nhà Của Từ', url: '/nha-cua-tu/', rows: (readJSON('nct_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '👵 Bếp Của Bà', url: '/bep-cua-ba/', rows: (readJSON('bcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🪚 Thợ Mộc Nhí', url: '/tho-moc-nhi/', rows: (readJSON('tmn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🔬 Nhà Khoa Học Nhí', url: '/nha-khoa-hoc-nhi/', rows: (readJSON('nkhn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '💻 Tự Lắp Máy Tính', url: '/may-tinh-cua-be/', rows: (readJSON('mtcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚙️ Cỗ Máy Bí Ẩn', url: '/co-may-bi-an/', rows: (readJSON('cmba_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🍰 Chia Bánh Phân Số', url: '/chia-banh/', rows: (readJSON('cbps_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -712,9 +745,9 @@ const BOARDS = [
   { title: '🍉 Chém Hoa Quả · 60 giây', url: '/chem-hoa-qua/', rows: (chq.timed || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
 ];
-const CATS = { toan: ['🔢', 'Toán', '#1e88e5'], tuduy: ['🧩', 'Tư duy', '#8e24aa'], khoahoc: ['🔬', 'Khoa học, máy tính', '#00897b'], nghethuat: ['🎨', 'Âm nhạc, mỹ thuật', '#d81b60'], vandong: ['🏃', 'Vận động', '#43a047'] };
-const SUBJ = { toan: 'co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau', tuduy: 'ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
-  khoahoc: 'may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
+const CATS = { toan: ['🔢', 'Toán', '#1e88e5'], tiengviet: ['📖', 'Tiếng Việt', '#f4511e'], tuduy: ['🧩', 'Tư duy', '#8e24aa'], khoahoc: ['🔬', 'Khoa học', '#00897b'], nghethuat: ['🎨', 'Âm nhạc, mỹ thuật', '#d81b60'], vandong: ['🏃', 'Vận động', '#43a047'] };
+const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu', tuduy: 'ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
+  khoahoc: 'nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
 const catOf = gm => { const sl = gm.url.split('/').filter(Boolean)[0]; for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 const grid = document.getElementById('grid');
 const slugOf = u => u.split('/').filter(Boolean)[0];
