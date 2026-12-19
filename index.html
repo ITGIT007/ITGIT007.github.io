@@ -2,6 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
+<meta name="build" content="206525304864">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -152,18 +153,152 @@
   footer { color:#6b5a48; }
   @media (max-width:640px) { .card { box-shadow:0 4px 0 var(--ink); border-width:2.5px; } }
   @media (prefers-reduced-motion:reduce) { .wave { animation:none; } .card, .play-ic { transition:none; } }
+
+  /* ===== thanh điều hướng dưới đáy, giống app ===== */
+  main { padding-bottom:calc(96px + env(safe-area-inset-bottom)); }
+  #bnav { position:fixed; left:50%; transform:translateX(-50%); bottom:calc(8px + env(safe-area-inset-bottom)); z-index:50; display:flex; gap:4px; width:min(560px, calc(100vw - 16px));
+    background:var(--panel); border:3px solid var(--ink); border-radius:22px; box-shadow:0 5px 0 var(--ink); padding:5px; }
+  .navb { flex:1; position:relative; display:flex; flex-direction:column; align-items:center; gap:0; border:0; background:none; border-radius:16px; padding:5px 2px 4px; cursor:pointer;
+    font:800 13px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); }
+  .navb .ni { font-size:22px; line-height:1.1; } .navb.on { background:#ffd54f; box-shadow:inset 0 0 0 2.5px var(--ink); }
+  .navb b { position:absolute; top:1px; right:calc(50% - 30px); background:#e53935; color:#fff; border:2px solid var(--ink); border-radius:99px; font-size:11px; padding:0 5px; line-height:1.4; }
+  .navb.glow .ni { animation:navg 1s ease-in-out 5; } @keyframes navg { 50% { transform:scale(1.3) rotate(-8deg); } }
+  .navb:focus-visible { outline:3px solid #1e88e5; }
+  .dbody { padding:14px 18px 18px; }
+  .setb { display:flex; flex-direction:column; gap:12px; align-items:stretch; } .setb .hbtn2 { justify-content:center; font-size:17px; padding:10px 14px; }
+  .tog { display:flex; gap:10px; align-items:center; font:700 16px "Baloo 2", "Segoe UI", sans-serif; } .tog input { width:22px; height:22px; accent-color:#ff7043; }
+  .achTop { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:12px; } .achTop span { background:#ffd54f; border:2.5px solid var(--ink); border-radius:14px; padding:4px 12px; font:800 17px "Baloo 2", sans-serif; box-shadow:0 3px 0 var(--ink); }
+  .achRow { display:grid; grid-template-columns:1fr 92px 64px; gap:8px; align-items:center; padding:6px 0; border-bottom:1.5px dashed rgba(42,29,20,.25); font:700 15px "Baloo 2", sans-serif; }
+  .achRow a { color:var(--ink); text-decoration:none; } .achBar { height:10px; border-radius:99px; background:rgba(42,29,20,.12); overflow:hidden; } .achBar i { display:block; height:100%; background:#43a047; }
+  .achRow .n { text-align:right; color:#a86c00; }
 </style>
 </head>
 <body>
+<!--APPFX--><script>/* ===== Cảm giác app: màn khởi động, chuyển cảnh, báo bản mới, nút nảy, rung nhẹ, linh vật Bông ===== */
+(function () {
+  if (window.__apf) return; window.__apf = 1;
+  const isHome = location.pathname === '/' || location.pathname === '/index.html' || /\/home\/?(index\.html)?$/.test(location.pathname);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const css = `
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root) { animation: apfOut .2s ease both; } ::view-transition-new(root) { animation: apfIn .3s ease both; }
+  @keyframes apfOut { to { opacity: 0; transform: scale(.985); } } @keyframes apfIn { from { opacity: 0; transform: scale(1.015); } }
+  html.apfLeave body { animation: apfOut .2s ease both; }
+  #apfSplash { position: fixed; inset: 0; z-index: 99999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: radial-gradient(600px 400px at 50% 30%, #3b56a3, transparent 70%), #1b2647; color: #fff; font: 800 22px "Baloo 2", "Segoe UI", sans-serif; text-align: center; transition: opacity .35s ease; }
+  #apfSplash.out { opacity: 0; pointer-events: none; }
+  #apfSplash .m { width: 120px; height: 120px; animation: apfBob 1s ease-in-out infinite; }
+  #apfSplash .t { padding: 0 24px; max-width: 520px; line-height: 1.25; } #apfSplash .e { font-size: 34px; line-height: 1; }
+  #apfSplash .bar { width: 170px; height: 10px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; margin-top: 6px; }
+  #apfSplash .bar i { display: block; height: 100%; width: 40%; border-radius: 99px; background: #ffd54f; animation: apfLoad 1s ease-in-out infinite; }
+  @keyframes apfBob { 50% { transform: translateY(-8px) rotate(-4deg); } }
+  @keyframes apfLoad { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+  #apfUpd { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 16px); transform: translate(-50%, 160%); z-index: 99990; display: flex; align-items: center; gap: 8px;
+    background: #ffd54f; color: #2a1700; border: 2.5px solid #26213a; box-shadow: 0 4px 0 #26213a; border-radius: 999px; padding: 6px 16px 6px 8px; font: 800 15px "Baloo 2", "Segoe UI", sans-serif;
+    cursor: pointer; white-space: nowrap; transition: transform .45s cubic-bezier(.3,1.5,.5,1); }
+  #apfUpd.show { transform: translate(-50%, 0); } #apfUpd svg { width: 34px; height: 34px; }
+  #apfUpd.home { bottom: calc(env(safe-area-inset-bottom) + 84px); }
+  button, .btn, .hbtn, .lv div, a.card, .navb { transition: transform .14s cubic-bezier(.3,1.6,.5,1), filter .14s; -webkit-tap-highlight-color: transparent; }
+  button:active, .btn:active, .lv div:active, a.card:active, .navb:active { transform: scale(.93); filter: brightness(.96); }
+  #card.apfPop, .apfPop { animation: apfPop .42s cubic-bezier(.3,1.6,.5,1) both; }
+  @keyframes apfPop { from { transform: scale(.82); opacity: 0; } }
+  #apfMascot { position: fixed; z-index: 99980; left: 8px; bottom: calc(env(safe-area-inset-bottom) - 6px); width: 118px; height: 118px; pointer-events: none;
+    transform: translateY(120%); transition: transform .5s cubic-bezier(.3,1.6,.5,1); }
+  #apfMascot.show { transform: translateY(0); } #apfMascot.show svg { animation: apfDance .5s ease-in-out infinite alternate; transform-origin: 50% 90%; }
+  #apfMascot .say { position: absolute; left: 96px; top: 4px; background: #fff; color: #26213a; border: 2.5px solid #26213a; border-radius: 14px; padding: 2px 10px; font: 800 15px "Baloo 2", "Segoe UI", sans-serif; white-space: nowrap; box-shadow: 0 3px 0 #26213a; }
+  @keyframes apfDance { from { transform: rotate(-9deg) translateY(0); } to { transform: rotate(9deg) translateY(-12px); } }
+  .apfFace { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: -0.45em; margin-right: 4px; }
+  @media (prefers-reduced-motion: reduce) { *, ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; transition: none !important; } }`;
+  const st = document.createElement('style'); st.textContent = css; (document.head || document.documentElement).appendChild(st);
+
+  /* ---- Linh vật Bông: chú gà con tròn màu vàng ---- */
+  const BONG = (eyes) => `<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="60" cy="112" rx="30" ry="6" fill="rgba(0,0,0,.18)"/>
+    <path d="M44 104 l-6 8 h12z M76 104 l-6 8 h12z" fill="#ff8f00" stroke="#26213a" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M58 18 q-6 -12 4 -14 q-2 8 6 6 q-4 6 -10 8z" fill="#ffca28" stroke="#26213a" stroke-width="3" stroke-linejoin="round"/>
+    <circle cx="60" cy="64" r="44" fill="#ffd54f" stroke="#26213a" stroke-width="4"/>
+    <path d="M20 66 q-12 -4 -10 12 q8 2 14 -4z M100 66 q12 -4 10 12 q-8 2 -14 -4z" fill="#ffca28" stroke="#26213a" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="60" cy="84" rx="24" ry="16" fill="#fff3c4"/>
+    ${eyes === 'happy' ? '<path d="M36 56 q8 -10 16 0 M68 56 q8 -10 16 0" fill="none" stroke="#26213a" stroke-width="5" stroke-linecap="round"/>'
+      : '<circle cx="44" cy="56" r="7" fill="#26213a"/><circle cx="76" cy="56" r="7" fill="#26213a"/><circle cx="46" cy="53" r="2.4" fill="#fff"/><circle cx="78" cy="53" r="2.4" fill="#fff"/>'}
+    <circle cx="32" cy="70" r="6" fill="#ff8a80" opacity=".7"/><circle cx="88" cy="70" r="6" fill="#ff8a80" opacity=".7"/>
+    <path d="M52 66 l8 10 l8 -10z" fill="#ff8f00" stroke="#26213a" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  window.apfBong = BONG;
+
+  /* ---- Màn khởi động ---- */
+  let next = null; try { next = JSON.parse(sessionStorage.getItem('apfNext') || 'null'); sessionStorage.removeItem('apfNext'); } catch (e) { }
+  const firstHome = isHome && !sessionStorage.getItem('apfSeen');
+  if (!reduce && (firstHome || !isHome)) {
+    const title = (next && next.t) || (isHome ? 'Góc Game Cử Chỉ' : document.title.split(/\s[–-]\s/)[0]);
+    const sp = document.createElement('div'); sp.id = 'apfSplash';
+    sp.innerHTML = `<div class="m">${BONG()}</div>${next && next.e ? `<div class="e">${next.e}</div>` : ''}<div class="t">${title.replace(/</g, '&lt;')}</div><div class="bar"><i></i></div>`;
+    const put = () => document.body ? document.body.appendChild(sp) : document.documentElement.appendChild(sp); put();
+    const t0 = performance.now(); let gone = false;
+    const hide = () => { if (gone) return; gone = true; const wait = Math.max(0, (firstHome ? 900 : 450) - (performance.now() - t0)); setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 400); }, wait); };
+    const ready = () => (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(hide);
+    if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+    setTimeout(hide, 3500);
+  }
+  if (isHome) try { sessionStorage.setItem('apfSeen', 1); } catch (e) { }
+
+  /* ---- Chuyển cảnh khi đi sang trang khác trong bộ game ---- */
+  const nativeVT = 'onpagereveal' in window;
+  document.addEventListener('click', e => {
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
+    if (a.classList.contains('card')) { const h = a.querySelector('.title'); try { sessionStorage.setItem('apfNext', JSON.stringify({ t: h ? h.textContent.replace(/^\S+\s/, '').trim() : '', e: h ? (h.textContent.match(/^\S+/) || [''])[0] : '' })); } catch (er) { } }
+    if (nativeVT || reduce) return; e.preventDefault(); document.documentElement.classList.add('apfLeave'); setTimeout(() => { location.href = u.href; }, 180);
+  }, true);
+  addEventListener('pageshow', () => document.documentElement.classList.remove('apfLeave'));
+
+  /* ---- Tự báo có bản mới ---- */
+  const myBuild = () => { const m = document.querySelector('meta[name="build"]'); return m ? m.content : ''; };
+  let lastChk = 0, shown = false;
+  async function check() {
+    const mine = myBuild(); if (!mine || shown || !/github\.io$/.test(location.hostname) && !window.APF_TEST) return; if (Date.now() - lastChk < 4 * 60e3) return; lastChk = Date.now();
+    try { const r = await fetch(location.pathname, { cache: 'no-store', headers: { Range: 'bytes=0-2047' } }); const tx = await r.text(); const m = tx.match(/<meta name="build" content="([^"]+)"/);
+      if (m && m[1] !== mine) showUpd(); } catch (e) { }
+  }
+  function showUpd() { if (shown) return; shown = true; const b = document.createElement('button'); b.id = 'apfUpd'; if (isHome) b.className = 'home';
+    b.innerHTML = `${BONG('happy')}<span>✨ Có bản mới – chạm để cập nhật</span>`; document.body.appendChild(b); requestAnimationFrame(() => requestAnimationFrame(() => b.classList.add('show')));
+    b.onclick = async () => { b.querySelector('span').textContent = '⏳ Đang cập nhật…';
+      try { if (window.caches) for (const k of await caches.keys()) { const c = await caches.open(k); await c.delete(location.pathname); } await fetch(location.pathname, { cache: 'reload' }); } catch (e) { }
+      location.reload(); }; }
+  window.apfShowUpdate = showUpd;
+  addEventListener('load', () => setTimeout(check, 2500));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+
+  /* ---- Rung nhẹ (điện thoại Android) ---- */
+  window.apfVibe = p => { try { if (localStorage.getItem('apf_vibe') !== '0' && navigator.vibrate) navigator.vibrate(p); } catch (e) { } };
+
+  /* ---- Linh vật ăn mừng ---- */
+  let mT = null;
+  window.apfCheer = (say) => { if (reduce) return; let m = document.getElementById('apfMascot');
+    if (!m) { m = document.createElement('div'); m.id = 'apfMascot'; document.body.appendChild(m); }
+    m.innerHTML = BONG('happy') + `<span class="say">${say || 'Giỏi quá!'}</span>`; m.classList.remove('show'); void m.offsetWidth; m.classList.add('show');
+    clearTimeout(mT); mT = setTimeout(() => m.classList.remove('show'), 3200); };
+})();
+</script><!--/APPFX-->
 <header>
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
-  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button><button class="hbtn2" id="btnFresh">🔄 Bản mới nhất</button></div>
-  <p class="offl" id="offl"></p>
 </header>
 <dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của bé</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
 <dialog id="iosd"><div class="dhead"><h2><span>📲 Cài lên iPhone / iPad</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><p class="ios">1. Mở trang này bằng <b>Safari</b>.<br>2. Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên ↑).<br>3. Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</p></div></dialog>
 <nav class="bar" aria-label="Lọc game"><div class="filters" id="filters"></div></nav>
+<nav id="bnav" aria-label="Điều hướng">
+  <button class="navb on" id="navHome"><span class="ni">🏠</span><span>Trang chủ</span></button>
+  <button class="navb" id="btnAlbum"><span class="ni">📒</span><span>Album</span><b id="albN">0</b></button>
+  <button class="navb" id="navAch"><span class="ni">🏆</span><span>Thành tích</span></button>
+  <button class="navb" id="navSet"><span class="ni">⚙️</span><span>Cài đặt</span></button>
+</nav>
+<dialog id="achd" aria-labelledby="achT"><div class="dhead"><h2 id="achT"><span>🏆 Thành tích</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody" id="achB"></div></dialog>
+<dialog id="setd" aria-labelledby="setT"><div class="dhead"><h2 id="setT"><span>⚙️ Cài đặt</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody setb">
+  <button class="hbtn2" id="btnFresh">🔄 Lấy bản mới nhất</button>
+  <button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button>
+  <label class="tog"><input type="checkbox" id="vibeT"> 📳 Rung nhẹ khi chạm đúng, sai (điện thoại Android)</label>
+  <p class="offl" id="offl"></p>
+</div></dialog>
 <main>
   <div class="grid" id="grid"></div>
   <div class="extra">
@@ -610,7 +745,7 @@ const ALBUM = [
 const ALL_STK = ALBUM.flatMap(c => c[1]);
 const totalStars = Object.values(STARS).reduce((s, v) => s + (v.got || 0), 0), unlockedN = Math.min(ALL_STK.length, Math.floor(totalStars / PER_STK));
 const seen = +(localStorage.getItem('album_seen') || 0);
-document.getElementById('albN').textContent = `${unlockedN}/${ALL_STK.length}`;
+document.getElementById('albN').textContent = unlockedN; document.getElementById('albN').hidden = !unlockedN;
 if (unlockedN > seen) document.getElementById('btnAlbum').classList.add('glow');
 function openAlbum() {
   let idx = 0; const body = ALBUM.map(([name, list]) => `<section class="coll"><h3>${name}</h3><div class="stk">${list.map(([e, n, f]) => { const i = idx++, ok = i < unlockedN, need = (i + 1) * PER_STK;
@@ -642,6 +777,17 @@ const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchM
 if (isIOS && !standalone) bi.hidden = false;
 bi.onclick = async () => { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; bi.hidden = true; } else if (isIOS) document.getElementById('iosd').showModal(); };
 addEventListener('appinstalled', () => { bi.hidden = true; });
+
+/* ---------- thanh điều hướng dưới đáy ---------- */
+document.getElementById('navHome').onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+document.getElementById('navSet').onclick = () => document.getElementById('setd').showModal();
+document.getElementById('navAch').onclick = () => { const rows = GAMES.map(g => { const v = STARS[slugOf(g.url)] || {}; return { g, got: v.got || 0, max: (v.max || 0) * 3 }; }).sort((a, b) => b.got - a.got);
+  const played = rows.filter(r => r.got > 0).length;
+  document.getElementById('achB').innerHTML = `<div class="achTop"><span>⭐ ${totalStars} sao</span><span>🎮 ${played}/${GAMES.length} game đã chơi</span><span>📒 ${unlockedN}/${ALL_STK.length} nhãn dán</span></div>` +
+    rows.map(r => `<div class="achRow"><a href="${r.g.url}">${r.g.emoji} ${escH(r.g.title)}</a><div class="achBar"><i style="width:${r.max ? Math.min(100, r.got / r.max * 100) : 0}%"></i></div><span class="n">⭐ ${r.got}</span></div>`).join('');
+  document.getElementById('achd').showModal(); };
+['achd', 'setd'].forEach(id => document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
+const vt = document.getElementById('vibeT'); vt.checked = localStorage.getItem('apf_vibe') !== '0'; vt.onchange = () => { localStorage.setItem('apf_vibe', vt.checked ? '1' : '0'); if (vt.checked && window.apfVibe) apfVibe(30); };
 </script>
 </body>
 </html>
