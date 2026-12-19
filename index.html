@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="7337cec66a2a">
+<meta name="build" content="2f37a1d25c18">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -335,6 +335,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/ngay-dem-bon-mua/', title: 'Ngày Đêm Bốn Mùa', emoji: '🌗', art: 'ndbm', badge: 'MỚI',
+    desc: 'Xoay Trái Đất để thấy vì sao có ngày và đêm, bình minh, hoàng hôn. Nhận ra mùa xuân, hạ, thu, đông; chọn quần áo hợp thời tiết; mùa mưa, mùa khô ở miền Nam.',
+    chips: ['🌍 Xoay Trái Đất', '🍂 Bốn mùa', '🧣 Mặc hợp mùa'] },
   { url: '/bang-chuyen-phan-loai/', title: 'Băng Chuyền Phân Loại', emoji: '🏭', art: 'bcpl', badge: 'MỚI',
     desc: 'Kéo thẻ trên băng chuyền vào đúng thùng: đẻ trứng hay đẻ con, lông vũ hay vảy, ăn thịt hay ăn thực vật, tốt hay có hại cho sức khỏe, họ nội hay họ ngoại.',
     chips: ['🐾 Con vật', '💪 Sức khỏe', '🌾 Sản xuất'] },
@@ -449,6 +452,9 @@ const GAMES = [
 ];
 
 const ART = {
+  ndbm(g, w, h) { g.fillStyle = '#0d1440'; g.fillRect(0, 0, w, h); g.fillStyle = '#fff'; for (let i = 0; i < 30; i++) { g.beginPath(); g.arc((i * 61) % w, (i * 37) % h, 1.2, 0, 7); g.fill(); } const r = Math.min(w, h) * 0.32, cx = w * 0.62, cy = h * 0.52; const sg = g.createRadialGradient(0, cy, 5, 0, cy, r * 1.6); sg.addColorStop(0, '#fff59d'); sg.addColorStop(0.6, '#ffca28'); sg.addColorStop(1, 'rgba(255,202,40,0)'); g.fillStyle = sg; g.beginPath(); g.arc(0, cy, r * 1.6, 0, 7); g.fill();
+    g.fillStyle = '#1e88e5'; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.fill(); g.fillStyle = '#43a047'; g.beginPath(); g.ellipse(cx - r * 0.3, cy - r * 0.2, r * 0.35, r * 0.25, 0.5, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + r * 0.3, cy + r * 0.35, r * 0.3, r * 0.2, -0.4, 0, 7); g.fill(); g.fillStyle = 'rgba(5,10,40,.7)'; g.beginPath(); g.arc(cx, cy, r, -Math.PI / 2, Math.PI / 2); g.fill(); g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, r, 0, 7); g.stroke();
+    g.font = `${r * 0.45}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('🍂', w * 0.88, h * 0.18); g.fillText('🌸', w * 0.12, h * 0.15); },
   bcpl(g, w, h) { g.fillStyle = '#26a69a'; g.fillRect(0, 0, w, h); const by = h * 0.55; g.fillStyle = '#37474f'; g.fillRect(0, by, w, h * 0.12); g.fillStyle = '#90a4ae'; for (let x = 12; x < w; x += 34) { g.beginPath(); g.arc(x, by + h * 0.17, 6, 0, 7); g.fill(); }
     const cw = w * 0.2; [['🐔', 0.2], ['🐬', 0.5], ['🦒', 0.8]].forEach(([e, x]) => { g.fillStyle = '#fffdf5'; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(w * x - cw / 2, by - cw * 1.05, cw, cw, 10); g.fill(); g.stroke(); g.font = `${cw * 0.6}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, w * x, by - cw * 0.55); });
     g.fillStyle = '#ffe082'; g.fillRect(w * 0.08, h * 0.8, w * 0.38, h * 0.2); g.fillStyle = '#f8bbd0'; g.fillRect(w * 0.54, h * 0.8, w * 0.38, h * 0.2); },
@@ -714,6 +720,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🌗 Ngày Đêm Bốn Mùa', url: '/ngay-dem-bon-mua/', rows: (readJSON('ndbm_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏭 Băng Chuyền Phân Loại', url: '/bang-chuyen-phan-loai/', rows: (readJSON('bcpl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🦺 Tuần Tra An Toàn', url: '/tuan-tra-an-toan/', rows: (readJSON('ttat_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '✍️ Chính Tả Nhanh Tay', url: '/chinh-ta-nhanh-tay/', rows: (readJSON('ctnt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -759,7 +766,7 @@ const BOARDS = [
 ];
 const CATS = { toan: ['🔢', 'Toán', '#1e88e5'], tiengviet: ['📖', 'Tiếng Việt', '#f4511e'], tuduy: ['🧩', 'Tư duy', '#8e24aa'], khoahoc: ['🔬', 'Khoa học', '#00897b'], nghethuat: ['🎨', 'Âm nhạc, mỹ thuật', '#d81b60'], vandong: ['🏃', 'Vận động', '#43a047'] };
 const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu', tuduy: 'ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
-  khoahoc: 'bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
+  khoahoc: 'ngay-dem-bon-mua bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
 const catOf = gm => { const sl = gm.url.split('/').filter(Boolean)[0]; for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 const grid = document.getElementById('grid');
 const slugOf = u => u.split('/').filter(Boolean)[0];
