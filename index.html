@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="206525304864">
+<meta name="build" content="dec4fa332220">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -171,6 +171,17 @@
   .achRow { display:grid; grid-template-columns:1fr 92px 64px; gap:8px; align-items:center; padding:6px 0; border-bottom:1.5px dashed rgba(42,29,20,.25); font:700 15px "Baloo 2", sans-serif; }
   .achRow a { color:var(--ink); text-decoration:none; } .achBar { height:10px; border-radius:99px; background:rgba(42,29,20,.12); overflow:hidden; } .achBar i { display:block; height:100%; background:#43a047; }
   .achRow .n { text-align:right; color:#a86c00; }
+
+  /* ===== chơi tiếp, yêu thích ===== */
+  #cont { margin:4px 0 16px; } .ctit { margin:0 0 8px; font:800 20px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); }
+  .crow { display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:10px; }
+  .cc { display:flex; align-items:center; gap:10px; padding:8px 10px; background:#fff; border:3px solid var(--ink); border-left:10px solid var(--c); border-radius:16px; box-shadow:0 4px 0 var(--ink); text-decoration:none; color:var(--ink); }
+  .cc .ce { font-size:30px; line-height:1; } .cc .ct { flex:1; min-width:0; display:flex; flex-direction:column; } .cc b { font:800 16px "Baloo 2", sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cc small { font:700 13.5px "Baloo 2", sans-serif; color:#3e2723; } .cc .cp { width:36px; height:36px; flex:none; border-radius:50%; background:#ffd54f; border:2.5px solid var(--ink); display:grid; place-items:center; font-size:14px; }
+  .fav { position:absolute; top:8px; right:8px; z-index:3; width:38px; height:38px; border-radius:50%; border:2.5px solid var(--ink); background:#fff; box-shadow:0 3px 0 var(--ink); font-size:18px; line-height:1; cursor:pointer; padding:0; display:grid; place-items:center; }
+  .fav.pop { animation:favPop .4s cubic-bezier(.3,1.8,.5,1); } @keyframes favPop { 40% { transform:scale(1.35); } }
+  .play-ic { top:54px; }
+  @media (max-width:640px) { .fav { width:32px; height:32px; font-size:15px; top:5px; right:5px; } .crow { grid-template-columns:1fr; gap:8px; } .cc .ce { font-size:26px; } }
 </style>
 </head>
 <body>
@@ -240,11 +251,12 @@
     setTimeout(hide, 3500);
   }
   if (isHome) try { sessionStorage.setItem('apfSeen', 1); } catch (e) { }
+  if (!isHome) try { const slug = location.pathname.split('/').filter(Boolean)[0]; if (slug) { const r = JSON.parse(localStorage.getItem('apf_recent') || '[]').filter(x => x.s !== slug); r.unshift({ s: slug, t: Date.now() }); localStorage.setItem('apf_recent', JSON.stringify(r.slice(0, 10))); } } catch (e) { }
 
   /* ---- Chuyển cảnh khi đi sang trang khác trong bộ game ---- */
   const nativeVT = 'onpagereveal' in window;
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href]'); if (!a || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const a = e.target.closest && e.target.closest('a[href]'); if (!a || e.target.closest('button') || a.target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey) return;
     const u = new URL(a.href, location.href); if (u.origin !== location.origin || (u.pathname === location.pathname && u.hash)) return;
     if (a.classList.contains('card')) { const h = a.querySelector('.title'); try { sessionStorage.setItem('apfNext', JSON.stringify({ t: h ? h.textContent.replace(/^\S+\s/, '').trim() : '', e: h ? (h.textContent.match(/^\S+/) || [''])[0] : '' })); } catch (er) { } }
     if (nativeVT || reduce) return; e.preventDefault(); document.documentElement.classList.add('apfLeave'); setTimeout(() => { location.href = u.href; }, 180);
@@ -300,6 +312,7 @@
   <p class="offl" id="offl"></p>
 </div></dialog>
 <main>
+  <section id="cont" hidden><h2 class="ctit">▶️ Chơi tiếp</h2><div class="crow" id="crow"></div></section>
   <div class="grid" id="grid"></div>
   <div class="extra">
     <section class="box"><div class="lbhead"><h3>🏆 Bảng xếp hạng</h3><select id="lbsel" aria-label="Chọn game"></select></div><div id="lbbody"></div><p class="lbnote">Điểm lưu trên trình duyệt của máy này.</p></section>
@@ -369,7 +382,7 @@ const GAMES = [
     chips: ['🏗️ Ghép hình', '⚖️ Cân bằng', '🚢 24 con tàu'] },
   { url: '/cho-que/', title: 'Chợ Quê Tính Tiền', emoji: '🧺', art: 'market', badge: 'MỚI',
     desc: 'Bán hàng ở cửa hàng, siêu thị, nhà hàng, chợ và khu vui chơi: tính tổng tiền, trả lại tiền xu cho khách. Thêm chế độ tự lập kế hoạch tiêu 500.000đ cho cả nhà.',
-    chips: ['🧮 Tính tiền', '🪙 Trả lại tiền xu', '🗓️ Kế hoạch 500.000đ'] },
+    chips: ['🧮 Tính tiền', '💵 Tiền thối, để dành', '🗓️ Kế hoạch 500.000đ'] },
   { url: '/den-long-guong/', title: 'Đèn Lồng Gương', emoji: '🏮', art: 'lantern', badge: 'TRÍ TUỆ',
     desc: 'Đêm phố cổ: xoay những tấm gương đồng để dẫn tia sáng thắp đúng màu từng chiếc đèn lồng. 28 màn đố vui ánh sáng.',
     chips: ['🪞 Xoay gương', '💡 Phản xạ', '🏮 28 màn'] },
@@ -699,8 +712,10 @@ const BOARDS = [
   { title: '🍉 Chém Hoa Quả · 60 giây', url: '/chem-hoa-qua/', rows: (chq.timed || []).map(e => [e.n, e.s + ' điểm']) },
   { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
 ];
-const CATS = { 'tri-tue': ['🧠', 'Trí tuệ', 'var(--tri)'], 'sang-tao': ['🎨', 'Sáng tạo', 'var(--sang)'], 'van-dong': ['🏃', 'Vận động', 'var(--van)'] };
-const catOf = gm => gm.badge === 'SÁNG TẠO' ? 'sang-tao' : (gm.badge === 'VẬN ĐỘNG' || !gm.badge) ? 'van-dong' : 'tri-tue';
+const CATS = { toan: ['🔢', 'Toán', '#1e88e5'], tuduy: ['🧩', 'Tư duy', '#8e24aa'], khoahoc: ['🔬', 'Khoa học, máy tính', '#00897b'], nghethuat: ['🎨', 'Âm nhạc, mỹ thuật', '#d81b60'], vandong: ['🏃', 'Vận động', '#43a047'] };
+const SUBJ = { toan: 'co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau', tuduy: 'ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
+  khoahoc: 'may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
+const catOf = gm => { const sl = gm.url.split('/').filter(Boolean)[0]; for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 const grid = document.getElementById('grid');
 const slugOf = u => u.split('/').filter(Boolean)[0];
 function readStars() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('kstars_')) { const v = readJSON(k, null); if (v) o[k.slice(7)] = v; } } return o; }
@@ -710,7 +725,7 @@ const cards = GAMES.map(gm => {
   const cat = catOf(gm), [ci, cn, cc] = CATS[cat], isNew = gm.badge === 'MỚI';
   const skill = (gm.chips.find(c => !/Chuột|Bàn tay|Cử chỉ|Ngón tay/.test(c)) || '');
   const a = document.createElement('a'); a.className = 'card'; a.href = gm.url; a.dataset.cat = cat; a.dataset.new = isNew ? 1 : ''; a.style.setProperty('--c', cc);
-  a.innerHTML = `${isNew ? '<span class="badge">MỚI</span>' : ''}<canvas class="thumb" aria-hidden="true"></canvas><span class="play-ic" aria-hidden="true">▶</span><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="meta"><span class="cat">${ci} ${cn}</span>${starChip(gm.url)}${skill ? `<span class="skill">${skill}</span>` : ''}</div></div>`;
+  a.innerHTML = `${isNew ? '<span class="badge">MỚI</span>' : ''}<button class="fav" aria-label="Yêu thích" aria-pressed="false">🤍</button><canvas class="thumb" aria-hidden="true"></canvas><span class="play-ic" aria-hidden="true">▶</span><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="meta"><span class="cat">${ci} ${cn}</span>${starChip(gm.url)}${skill ? `<span class="skill">${skill}</span>` : ''}</div></div>`;
   a.title = gm.desc; grid.appendChild(a); return { a, gm };
 });
 function paint() {
@@ -719,13 +734,28 @@ function paint() {
     if (ART[gm.art]) ART[gm.art](g, w, h); else { g.fillStyle = '#334'; g.fillRect(0, 0, w, h); g.font = `${h * 0.5}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(gm.emoji, w / 2, h / 2); }
     a.dataset.painted = 1; }
 }
-const FILTERS = [['all', '🎮 Tất cả'], ['new', '✨ Mới'], ['tri-tue', '🧠 Trí tuệ'], ['sang-tao', '🎨 Sáng tạo'], ['van-dong', '🏃 Vận động']];
+const FILTERS = [['all', '🎮 Tất cả'], ['fav', '❤️ Yêu thích'], ['new', '✨ Mới'], ...Object.entries(CATS).map(([k, v]) => [k, v[0] + ' ' + v[1]])];
 const fbox = document.getElementById('filters');
-const match = (f, a) => f === 'all' || (f === 'new' ? !!a.dataset.new : a.dataset.cat === f);
+const match = (f, a) => f === 'all' || (f === 'new' ? !!a.dataset.new : f === 'fav' ? !!a.dataset.fav : a.dataset.cat === f);
+/* ---------- yêu thích: thẻ có ❤️ lên đầu ---------- */
+let FAV = []; try { FAV = JSON.parse(localStorage.getItem('apf_fav') || '[]'); } catch (e) { }
+function applyFav() { cards.forEach(({ a, gm }) => { const on = FAV.includes(slugOf(gm.url)), b = a.querySelector('.fav'); a.dataset.fav = on ? 1 : ''; b.textContent = on ? '❤️' : '🤍'; b.setAttribute('aria-pressed', on); });
+  [...cards].sort((x, y) => (y.a.dataset.fav ? 1 : 0) - (x.a.dataset.fav ? 1 : 0)).forEach(({ a }) => grid.appendChild(a));
+  const fb = fbox.querySelector('[data-f=fav] b'); if (fb) fb.textContent = FAV.length; }
+grid.addEventListener('click', e => { const b = e.target.closest('.fav'); if (!b) return; e.preventDefault(); e.stopPropagation(); const sl = slugOf(b.closest('a').getAttribute('href'));
+  FAV = FAV.includes(sl) ? FAV.filter(x => x !== sl) : [sl, ...FAV]; try { localStorage.setItem('apf_fav', JSON.stringify(FAV)); } catch (er) { } if (window.apfVibe) apfVibe(15);
+  b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); applyFav(); const f = fbox.querySelector('[aria-pressed=true]'); if (f) setFilter(f.dataset.f); renderCont(); });
 fbox.innerHTML = FILTERS.map(([f, n]) => `<button class="f" data-f="${f}" aria-pressed="false">${n} <b>${cards.filter(c => match(f, c.a)).length}</b></button>`).join('');
 function setFilter(f) { fbox.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(({ a }) => a.hidden = !match(f, a)); try { localStorage.setItem('home_filter', f); } catch (e) { } requestAnimationFrame(paint); }
 fbox.addEventListener('click', e => { const b = e.target.closest('.f'); if (b) setFilter(b.dataset.f); });
-let f0 = 'all'; try { f0 = localStorage.getItem('home_filter') || 'all'; } catch (e) { } if (!FILTERS.some(x => x[0] === f0)) f0 = 'all'; setFilter(f0);
+applyFav(); let f0 = 'all'; try { f0 = localStorage.getItem('home_filter') || 'all'; } catch (e) { } if (!FILTERS.some(x => x[0] === f0)) f0 = 'all'; setFilter(f0);
+function renderCont() { let rec = []; try { rec = JSON.parse(localStorage.getItem('apf_recent') || '[]'); } catch (e) { }
+  const byS = Object.fromEntries(GAMES.map(g => [slugOf(g.url), g])), list = rec.filter(r => byS[r.s]).slice(0, 4), box = document.getElementById('cont');
+  box.hidden = !list.length; if (!list.length) return;
+  document.getElementById('crow').innerHTML = list.map(r => { const g = byS[r.s], v = STARS[r.s] || {}, cc = CATS[catOf(g)][2];
+    const sub = v.max ? (v.nx >= v.max ? `⭐ ${v.got} · đã qua hết ${v.max} màn` : `Tiếp màn ${(v.nx || 0) + 1}/${v.max} · ⭐ ${v.got || 0}`) : 'Chơi tiếp';
+    return `<a class="cc" href="${g.url}" style="--c:${cc}"><span class="ce">${g.emoji}</span><span class="ct"><b>${escH(g.title)}</b><small>${sub}</small></span><span class="cp">▶</span></a>`; }).join(''); }
+renderCont(); addEventListener('pageshow', e => { if (e.persisted) renderCont(); });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { cards.forEach(c => delete c.a.dataset.painted); paint(); }, 200); });
 // Bảng xếp hạng: chọn từng game
 const sel = document.getElementById('lbsel'), lbb = document.getElementById('lbbody');
