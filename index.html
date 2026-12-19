@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="315cc233fcaa">
+<meta name="build" content="7337cec66a2a">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -335,6 +335,12 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/bang-chuyen-phan-loai/', title: 'Băng Chuyền Phân Loại', emoji: '🏭', art: 'bcpl', badge: 'MỚI',
+    desc: 'Kéo thẻ trên băng chuyền vào đúng thùng: đẻ trứng hay đẻ con, lông vũ hay vảy, ăn thịt hay ăn thực vật, tốt hay có hại cho sức khỏe, họ nội hay họ ngoại.',
+    chips: ['🐾 Con vật', '💪 Sức khỏe', '🌾 Sản xuất'] },
+  { url: '/tuan-tra-an-toan/', title: 'Tuần Tra An Toàn', emoji: '🦺', art: 'ttat', badge: 'MỚI',
+    desc: 'Tìm những điều nguy hiểm ở nhà bếp, trong nhà, ở trường, trên đường, quanh nhà và khi đi chơi. Học phòng cháy, an toàn điện, an toàn giao thông.',
+    chips: ['🔥 Phòng cháy', '🚦 Giao thông', '🧹 Vệ sinh'] },
   { url: '/chinh-ta-nhanh-tay/', title: 'Chính Tả Nhanh Tay', emoji: '✍️', art: 'cta', badge: 'MỚI',
     desc: 'Đọc câu có chỗ trống, di chuyển giỏ hứng từ viết đúng chính tả: s/x, ch/tr, l/n, r/d/gi, dấu hỏi và dấu ngã, an/ang, ac/at. Hứng nhầm có giải thích.',
     chips: ['✍️ Chính tả', '🧺 Hứng chữ', '📝 24 màn'] },
@@ -443,6 +449,10 @@ const GAMES = [
 ];
 
 const ART = {
+  bcpl(g, w, h) { g.fillStyle = '#26a69a'; g.fillRect(0, 0, w, h); const by = h * 0.55; g.fillStyle = '#37474f'; g.fillRect(0, by, w, h * 0.12); g.fillStyle = '#90a4ae'; for (let x = 12; x < w; x += 34) { g.beginPath(); g.arc(x, by + h * 0.17, 6, 0, 7); g.fill(); }
+    const cw = w * 0.2; [['🐔', 0.2], ['🐬', 0.5], ['🦒', 0.8]].forEach(([e, x]) => { g.fillStyle = '#fffdf5'; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(w * x - cw / 2, by - cw * 1.05, cw, cw, 10); g.fill(); g.stroke(); g.font = `${cw * 0.6}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, w * x, by - cw * 0.55); });
+    g.fillStyle = '#ffe082'; g.fillRect(w * 0.08, h * 0.8, w * 0.38, h * 0.2); g.fillStyle = '#f8bbd0'; g.fillRect(w * 0.54, h * 0.8, w * 0.38, h * 0.2); },
+  ttat(g, w, h) { g.fillStyle = '#ffe0b2'; g.fillRect(0, 0, w, h); const tw = w * 0.27, th = h * 0.36; [['🔥', 0.2, 0.3, 1], ['🧯', 0.5, 0.3, 0], ['🔌', 0.8, 0.3, 1], ['📚', 0.2, 0.72, 0], ['🚦', 0.5, 0.72, 1], ['🪴', 0.8, 0.72, 0]].forEach(([e, x, y, d]) => { g.fillStyle = d ? '#fff3e0' : '#fff'; g.strokeStyle = d ? '#e53935' : '#2a1d14'; g.lineWidth = d ? 4 : 2; g.beginPath(); g.roundRect(w * x - tw / 2, h * y - th / 2, tw, th, 10); g.fill(); g.stroke(); g.font = `${th * 0.55}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(e, w * x, h * y); }); },
   cta(g, w, h) { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#4f9fe0'); gr.addColorStop(0.72, '#9fd3f7'); gr.addColorStop(0.72, '#7cb342'); gr.addColorStop(1, '#558b2f'); g.fillStyle = gr; g.fillRect(0, 0, w, h);
     const fs = Math.min(w, h) * 0.13; g.font = `800 ${fs}px "Baloo 2", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; [['xanh', 0.3, 0.25], ['sanh', 0.7, 0.42], ['sạch', 0.42, 0.55]].forEach(([t, x, y]) => { const tw = g.measureText(t).width + 20; g.fillStyle = '#fffde7'; g.strokeStyle = '#2a1d14'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(w * x - tw / 2, h * y - fs * 0.75, tw, fs * 1.5, fs * 0.75); g.fill(); g.stroke(); g.fillStyle = '#2a1d14'; g.fillText(t, w * x, h * y); });
     g.fillStyle = '#8d6e63'; g.strokeStyle = '#2a1d14'; g.lineWidth = 3; g.beginPath(); g.moveTo(w * 0.36, h * 0.74); g.lineTo(w * 0.64, h * 0.74); g.lineTo(w * 0.6, h * 0.92); g.lineTo(w * 0.4, h * 0.92); g.closePath(); g.fill(); g.stroke(); },
@@ -704,6 +714,8 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '🏭 Băng Chuyền Phân Loại', url: '/bang-chuyen-phan-loai/', rows: (readJSON('bcpl_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🦺 Tuần Tra An Toàn', url: '/tuan-tra-an-toan/', rows: (readJSON('ttat_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '✍️ Chính Tả Nhanh Tay', url: '/chinh-ta-nhanh-tay/', rows: (readJSON('ctnt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏠 Nhà Của Từ', url: '/nha-cua-tu/', rows: (readJSON('nct_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '👵 Bếp Của Bà', url: '/bep-cua-ba/', rows: (readJSON('bcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -747,7 +759,7 @@ const BOARDS = [
 ];
 const CATS = { toan: ['🔢', 'Toán', '#1e88e5'], tiengviet: ['📖', 'Tiếng Việt', '#f4511e'], tuduy: ['🧩', 'Tư duy', '#8e24aa'], khoahoc: ['🔬', 'Khoa học', '#00897b'], nghethuat: ['🎨', 'Âm nhạc, mỹ thuật', '#d81b60'], vandong: ['🏃', 'Vận động', '#43a047'] };
 const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu', tuduy: 'ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
-  khoahoc: 'nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
+  khoahoc: 'bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
 const catOf = gm => { const sl = gm.url.split('/').filter(Boolean)[0]; for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 const grid = document.getElementById('grid');
 const slugOf = u => u.split('/').filter(Boolean)[0];
