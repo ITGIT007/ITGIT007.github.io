@@ -185,9 +185,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
-  { url: '/may-tinh-cua-be/', title: 'Máy Tính Của Bé', emoji: '💻', art: 'pc', badge: 'MỚI',
-    desc: 'Đi cửa hàng mua CPU, RAM, ổ cứng, màn hình, bàn phím, chuột – đọc xem mỗi món làm gì. Về nhà lắp ráp, cắm dây điện, dây mạng, bật máy, sửa lỗi, tập gõ chữ, vẽ tranh, lên mạng an toàn và lập trình rùa vẽ hình.',
-    chips: ['💻 Bộ phận máy tính', '⌨️ Tập gõ', '🐢 Lập trình'] },
+  { url: '/may-tinh-cua-be/', title: 'Tự Lắp Máy Tính', emoji: '💻', art: 'pc', badge: 'MỚI',
+    desc: 'Đi cửa hàng xem mỗi bộ phận làm gì rồi trả tiền mua: bộ xử lý, bộ nhớ, ổ cứng, màn hình, bàn phím, chuột. Về nhà lắp ráp, cắm dây, bật máy, sửa máy hỏng, tập gõ chữ, vẽ tranh, lên mạng an toàn và ra lệnh cho rùa vẽ hình.',
+    chips: ['💻 Bộ phận máy tính', '💵 Trả tiền', '🐢 Lập trình'] },
   { url: '/co-may-bi-an/', title: 'Cỗ Máy Bí Ẩn', emoji: '⚙️', art: 'machine', badge: 'MỚI',
     desc: 'Thả số vào cỗ máy, xem số nào chui ra – đoán luật bí mật! Chỉ dùng phép cộng, trừ: thêm 3, bớt 10, cộng hai bước… Rèn suy luận tìm quy luật.',
     chips: ['➕ Cộng trừ', '🔍 Tìm quy luật', '⚙️ 24 máy'] },
@@ -526,7 +526,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
-  { title: '💻 Máy Tính Của Bé', url: '/may-tinh-cua-be/', rows: (readJSON('mtcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '💻 Tự Lắp Máy Tính', url: '/may-tinh-cua-be/', rows: (readJSON('mtcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚙️ Cỗ Máy Bí Ẩn', url: '/co-may-bi-an/', rows: (readJSON('cmba_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🍰 Chia Bánh Phân Số', url: '/chia-banh/', rows: (readJSON('cbps_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🚑 Ngõ Nhỏ Kẹt Xe', url: '/ngo-ket-xe/', rows: (readJSON('nnkx_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
