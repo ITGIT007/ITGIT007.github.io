@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1e2a4a">
+<meta name="theme-color" content="#1b2647">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Góc Game">
 <title>Góc Game Cử Chỉ – Chơi game bằng bàn tay</title>
 <meta name="description" content="Tuyển tập game điều khiển bằng cử chỉ tay qua camera: Đào Vàng 2, Chém Hoa Quả và nhiều game khác.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +47,34 @@
   .cat { color:var(--c); }
   .skill { color:#cfd6f6; background:rgba(255,255,255,.08); border-radius:999px; padding:2px 8px; }
   .badge { position:absolute; top:10px; left:10px; z-index:2; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:800; background:var(--new); color:#fff; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  .hact { display:flex; gap:8px; flex-wrap:wrap; }
+  .hbtn2 { font:700 14.5px "Segoe UI", sans-serif; color:#2a1700; background:linear-gradient(#ffe082, #ffb300); border:0; border-radius:12px; padding:9px 14px; cursor:pointer; box-shadow:0 3px 0 #a86c00; display:flex; align-items:center; gap:6px; }
+  .hbtn2.alt { color:var(--txt); background:rgba(255,255,255,.1); box-shadow:none; border:1px solid var(--line); }
+  .hbtn2 b { background:rgba(0,0,0,.14); border-radius:999px; padding:1px 8px; font-size:12.5px; }
+  .hbtn2.glow { animation:glow 1.2s ease-in-out 4; }
+  @keyframes glow { 50% { box-shadow:0 3px 0 #a86c00, 0 0 0 7px rgba(255,213,79,.35); } }
+  .offl { width:100%; font-size:12.5px; color:#9fe0a8; margin:2px 0 0; min-height:16px; }
+  .stars { color:var(--gold); background:rgba(255,213,79,.12); border-radius:999px; padding:2px 8px; }
+  .stars.zero { color:var(--mute); background:rgba(255,255,255,.06); }
+  dialog { border:0; padding:0; border-radius:20px; background:#1a2448; color:var(--txt); width:min(920px, 94vw); max-height:88vh; box-shadow:0 20px 60px rgba(0,0,0,.6); }
+  dialog::backdrop { background:rgba(6,10,24,.7); }
+  .dhead { position:sticky; top:0; z-index:2; background:#1a2448; padding:14px 18px 10px; border-bottom:1px solid var(--line); }
+  .dhead h2 { margin:0; font-family:"Baloo 2", "Segoe UI", sans-serif; font-size:24px; color:var(--gold); display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .xbtn { font-size:20px; background:rgba(255,255,255,.1); color:#fff; border:0; border-radius:10px; width:38px; height:38px; cursor:pointer; }
+  .meter { height:12px; border-radius:999px; background:rgba(255,255,255,.1); overflow:hidden; margin-top:8px; }
+  .meter i { display:block; height:100%; background:linear-gradient(90deg, #ffd54f, #ff9800); border-radius:999px; }
+  .mnote { margin:6px 0 0; font-size:13.5px; color:var(--mute); }
+  .dbody { padding:6px 18px 18px; }
+  .coll h3 { margin:14px 0 8px; font-size:17px; }
+  .stk { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:10px; }
+  .st { position:relative; text-align:center; border-radius:14px; padding:10px 6px 8px; background:#fffaf0; color:#3a2a12; border:3px dashed #e0c98f; transform:rotate(var(--r)); }
+  .st .e { font-size:40px; line-height:1.15; display:block; }
+  .st .n { font-weight:800; font-size:13px; display:block; }
+  .st .f { font-size:11.5px; color:#7a6440; display:block; margin-top:2px; }
+  .st.lock { background:rgba(255,255,255,.05); color:var(--mute); border-color:rgba(255,255,255,.15); transform:none; }
+  .st.lock .e { filter:grayscale(1) brightness(.35); opacity:.6; }
+  .st.new::after { content:"MỚI"; position:absolute; top:-8px; right:-6px; background:var(--new); color:#fff; font-size:10.5px; font-weight:800; border-radius:999px; padding:2px 7px; }
+  .ios { margin:6px 0 0; font-size:13px; color:#cfd6f6; }
   .extra { display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-top:26px; align-items:start; }
   .box { background:rgba(0,0,0,.22); border:1px solid var(--line); border-radius:16px; padding:12px 16px; }
   .box h3 { margin:0; font-size:17px; color:var(--gold); font-family:"Baloo 2", "Segoe UI", sans-serif; }
@@ -78,7 +109,11 @@
 <header>
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
+  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album nhãn dán <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button></div>
+  <p class="offl" id="offl"></p>
 </header>
+<dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của bé</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
+<dialog id="iosd"><div class="dhead"><h2><span>📲 Cài lên iPhone / iPad</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><p class="ios">1. Mở trang này bằng <b>Safari</b>.<br>2. Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên ↑).<br>3. Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</p></div></dialog>
 <nav class="bar" aria-label="Lọc game"><div class="filters" id="filters"></div></nav>
 <main>
   <div class="grid" id="grid"></div>
@@ -103,22 +138,40 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
-  { url: '/bi-lan-me-cung/', title: 'Bi Lăn Mê Cung Gỗ', emoji: '🪵', art: 'marble', badge: 'MỚI',
+  { url: '/co-may-bi-an/', title: 'Cỗ Máy Bí Ẩn', emoji: '⚙️', art: 'machine', badge: 'MỚI',
+    desc: 'Thả số vào cỗ máy, xem số nào chui ra – đoán luật bí mật! Chỉ dùng phép cộng, trừ: thêm 3, bớt 10, cộng hai bước… Rèn suy luận tìm quy luật.',
+    chips: ['➕ Cộng trừ', '🔍 Tìm quy luật', '⚙️ 24 máy'] },
+  { url: '/chia-banh/', title: 'Chia Bánh Phân Số', emoji: '🍰', art: 'cake', badge: 'MỚI',
+    desc: 'Cắt bánh thành các phần bằng nhau, tô màu một phần hai, một phần ba, một phần tư… Học phân số đơn giản bằng hình ảnh, không cần tính chia.',
+    chips: ['🍰 Phân số', '👀 Bằng hình ảnh', '🎂 24 màn'] },
+  { url: '/ngo-ket-xe/', title: 'Ngõ Nhỏ Kẹt Xe', emoji: '🚑', art: 'jam', badge: 'MỚI',
+    desc: 'Ngõ chật cứng xe! Trượt xe máy, ô tô, xe buýt tiến lùi để mở đường cho xe cứu thương ra ngoài. Càng ít bước càng nhiều sao.',
+    chips: ['🧩 Lập kế hoạch', '🚗 24 ngõ', '💡 Có gợi ý'] },
+  { url: '/kien-truc-su/', title: 'Kiến Trúc Sư Nhí', emoji: '🏗️', art: 'blocks', badge: 'MỚI',
+    desc: 'Xếp khối gỗ giống hình mẫu, đọc bản vẽ nhìn từ trước, bên phải, trên xuống, và đếm cả những khối bị che. Rèn tư duy không gian.',
+    chips: ['🧊 Không gian 3D', '📐 Bản vẽ', '🏗️ 24 công trình'] },
+  { url: '/cat-hoa-giay/', title: 'Cắt Hoa Giấy Ngày Tết', emoji: '✂️', art: 'paper', badge: 'MỚI',
+    desc: 'Gấp tờ giấy đỏ, cắt một hình rồi đoán xem khi mở ra sẽ được hoa văn nào. Học đối xứng như soi gương – làm thử bằng giấy thật càng vui!',
+    chips: ['🪞 Đối xứng', '✂️ Gấp – cắt', '🌸 24 màn'] },
+  { url: '/mam-ngu-qua/', title: 'Mâm Ngũ Quả', emoji: '🍊', art: 'tray', badge: 'MỚI',
+    desc: 'Bày quả lên mâm ngày Tết sao cho mỗi hàng, mỗi cột không có quả nào trùng – như Sudoku bằng hình quả. Rèn suy luận loại trừ.',
+    chips: ['🧠 Loại trừ', '🍉 Sudoku quả', '🍊 24 mâm'] },
+  { url: '/bi-lan-me-cung/', title: 'Bi Lăn Mê Cung Gỗ', emoji: '🪵', art: 'marble', badge: 'TRÍ TUỆ',
     desc: 'Trượt các thanh gỗ ngang dọc để mở đường, rồi nghiêng bảng cho viên bi lăn một mạch vào lỗ vàng. Tránh hố bẫy, càng ít nước đi càng nhiều sao.',
     chips: ['🧩 Lập kế hoạch', '🎯 25 màn', '💡 Có gợi ý'] },
-  { url: '/vuon-rau/', title: 'Vườn Rau Tính Toán', emoji: '🌱', art: 'garden', badge: 'MỚI',
+  { url: '/vuon-rau/', title: 'Vườn Rau Tính Toán', emoji: '🌱', art: 'garden', badge: 'TRÍ TUỆ',
     desc: 'Chia mảnh vườn thành các luống rau hình chữ nhật – mỗi luống có số ô đúng bằng số trên cọc. Luyện phép nhân và diện tích, rau mọc xanh khi đúng!',
     chips: ['✖️ Phép nhân', '📐 Diện tích', '🌱 24 vườn'] },
-  { url: '/dong-ho-ga/', title: 'Đồng Hồ Ga Tàu', emoji: '🕐', art: 'clock', badge: 'MỚI',
+  { url: '/dong-ho-ga/', title: 'Đồng Hồ Ga Tàu', emoji: '🕐', art: 'clock', badge: 'TRÍ TUỆ',
     desc: 'Làm trưởng ga: kéo kim đồng hồ đúng giờ trên bảng để tàu xuất phát. Học giờ đúng, giờ rưỡi, giờ kém và tính giờ tàu tới nơi.',
     chips: ['🕐 Xem giờ', '🚆 25 ga', '⏱ Tính thời gian'] },
-  { url: '/cau-thang-domino/', title: 'Cầu Thang Đomino', emoji: '🔔', art: 'domino', badge: 'MỚI',
+  { url: '/cau-thang-domino/', title: 'Cầu Thang Đomino', emoji: '🔔', art: 'domino', badge: 'TRÍ TUỆ',
     desc: 'Đặt quân đomino thẳng, rẽ trái, rẽ phải, tách đôi vào chỗ trống rồi đẩy – chuỗi đổ lách cách tới rung chuông. Rèn tư duy nhân – quả.',
     chips: ['🔗 Nhân – quả', '🔔 24 màn', '🧩 Lập kế hoạch'] },
-  { url: '/nha-kho/', title: 'Nhà Kho Phân Loại', emoji: '🏭', art: 'warehouse', badge: 'MỚI',
+  { url: '/nha-kho/', title: 'Nhà Kho Phân Loại', emoji: '🏭', art: 'warehouse', badge: 'TRÍ TUỆ',
     desc: 'Kiện hàng chạy trên băng chuyền – nhấc thả vào đúng thùng theo luật: màu, hình, chẵn lẻ, to nhỏ, rồi VÀ, HOẶC, KHÔNG PHẢI.',
     chips: ['🗂 Phân loại', '🧠 Logic', '📦 24 ca'] },
-  { url: '/ban-do-kho-bau/', title: 'Bản Đồ Kho Báu', emoji: '🗺️', art: 'treasure', badge: 'MỚI',
+  { url: '/ban-do-kho-bau/', title: 'Bản Đồ Kho Báu', emoji: '🗺️', art: 'treasure', badge: 'TRÍ TUỆ',
     desc: 'Đọc manh mối trên bản đồ đảo: toạ độ ô, hướng la bàn Đông Tây Nam Bắc và số bước đi – tìm đúng chỗ đào 3 rương vàng.',
     chips: ['🧭 La bàn', '📍 Toạ độ', '🏝️ 25 đảo'] },
   { url: '/tham-tu-vuon-thu/', title: 'Thám Tử Vườn Thú', emoji: '🕵️', art: 'zoo', badge: 'TRÍ TUỆ',
@@ -175,6 +228,32 @@ const GAMES = [
 ];
 
 const ART = {
+  machine(g, w, h) {
+    g.fillStyle = '#2a2f3a'; g.fillRect(0, 0, w, h); g.fillStyle = '#a1887f'; g.fillRect(w * 0.3, h * 0.25, w * 0.4, h * 0.5); g.strokeStyle = '#5d4037'; g.lineWidth = 4; g.strokeRect(w * 0.3, h * 0.25, w * 0.4, h * 0.5);
+    g.font = `${h * 0.28}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⚙️', w * 0.5, h * 0.48); g.font = `900 ${h * 0.16}px "Segoe UI", sans-serif`; g.fillStyle = '#ffca28'; g.fillText('5', w * 0.15, h * 0.5); g.fillText('8', w * 0.85, h * 0.5); g.fillStyle = '#fff'; g.font = `800 ${h * 0.11}px "Segoe UI", sans-serif`; g.fillText('?', w * 0.5, h * 0.17);
+  },
+  cake(g, w, h) {
+    g.fillStyle = '#f3e5d0'; g.fillRect(0, 0, w, h); const cx = w / 2, cy = h * 0.52, r = Math.min(w, h) * 0.36; g.fillStyle = '#fff8e1'; g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#ec407a'; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, -Math.PI / 2, 0); g.closePath(); g.fill(); g.strokeStyle = '#8d6e63'; g.lineWidth = 3; for (let k = 0; k < 4; k++) { g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(k * Math.PI / 2) * r, cy + Math.sin(k * Math.PI / 2) * r); g.stroke(); } g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
+  },
+  jam(g, w, h) {
+    g.fillStyle = '#6d4c41'; g.fillRect(0, 0, w, h); const S = Math.min(w, h) * 0.13, x0 = w / 2 - S * 3, y0 = h / 2 - S * 3; g.fillStyle = '#90a4ae'; g.fillRect(x0, y0, S * 6, S * 6); const car = (x, y, ww, hh, c) => { g.fillStyle = c; g.fillRect(x0 + x * S + 3, y0 + y * S + 3, ww * S - 6, hh * S - 6); };
+    car(0, 2, 2, 1, '#eceff1'); car(2, 0, 1, 3, '#ffb300'); car(3, 3, 3, 1, '#1e88e5'); car(4, 0, 1, 2, '#43a047'); car(0, 4, 1, 2, '#8e24aa'); g.fillStyle = '#e53935'; g.fillRect(x0 + S * 0.8, y0 + S * 2.35, S * 0.4, S * 0.3); g.fillStyle = '#ffeb3b'; g.fillRect(x0 + S * 6, y0 + S * 2, S * 0.4, S);
+  },
+  blocks(g, w, h) {
+    g.fillStyle = '#e3eef6'; g.fillRect(0, 0, w, h); const a = Math.min(w, h) * 0.16, ox = w * 0.5, oy = h * 0.62; const P = (x, y, z) => [ox + (x - y) * a * 0.87, oy + (x + y) * a * 0.5 - z * a];
+    const cube = (x, y, z, c) => { const f = (pts, col) => { g.fillStyle = col; g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.3)'; g.stroke(); }; f([P(x, y, z + 1), P(x + 1, y, z + 1), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], c[0]); f([P(x, y + 1, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x, y + 1, z + 1)], c[1]); f([P(x + 1, y, z), P(x + 1, y + 1, z), P(x + 1, y + 1, z + 1), P(x + 1, y, z + 1)], c[2]); };
+    cube(0, 0, 0, ['#ef9a9a', '#e53935', '#b71c1c']); cube(0, 0, 1, ['#fff59d', '#fbc02d', '#c49000']); cube(1, 0, 0, ['#90caf9', '#1e88e5', '#0d47a1']); cube(0, 1, 0, ['#a5d6a7', '#43a047', '#1b5e20']);
+  },
+  paper(g, w, h) {
+    g.fillStyle = '#fff3e0'; g.fillRect(0, 0, w, h); const S = Math.min(w, h) * 0.72, x = (w - S) / 2, y = (h - S) / 2; g.fillStyle = '#d32f2f'; g.fillRect(x, y, S, S); g.fillStyle = '#fff3e0';
+    for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { g.beginPath(); g.moveTo(x + S / 2 + sx * S * 0.08, y + S / 2 + sy * S * 0.08); g.lineTo(x + S / 2 + sx * S * 0.32, y + S / 2 + sy * S * 0.12); g.lineTo(x + S / 2 + sx * S * 0.12, y + S / 2 + sy * S * 0.32); g.fill(); g.beginPath(); g.arc(x + S / 2 + sx * S * 0.33, y + S / 2 + sy * S * 0.33, S * 0.06, 0, Math.PI * 2); g.fill(); }
+    g.setLineDash([5, 4]); g.strokeStyle = '#ffeb3b'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + S / 2, y); g.lineTo(x + S / 2, y + S); g.moveTo(x, y + S / 2); g.lineTo(x + S, y + S / 2); g.stroke(); g.setLineDash([]);
+  },
+  tray(g, w, h) {
+    const bg = g.createRadialGradient(w / 2, h / 2, 5, w / 2, h / 2, w); bg.addColorStop(0, '#8d2a14'); bg.addColorStop(1, '#3a0f07'); g.fillStyle = bg; g.fillRect(0, 0, w, h); const r = Math.min(w, h) * 0.44; g.fillStyle = '#d4a017'; g.beginPath(); g.arc(w / 2, h / 2, r, 0, Math.PI * 2); g.fill();
+    const F = ['🍌', '🍊', '🍉', '🍊', '🍉', '🍌', '🍉', '🍌', '🍊'], c = r * 0.5; g.font = `${c * 0.7}px "Segoe UI Emoji", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; F.forEach((e, i) => { const X = w / 2 + (i % 3 - 1) * c, Y = h / 2 + (Math.floor(i / 3) - 1) * c; g.fillStyle = '#fff8e1'; g.fillRect(X - c / 2 + 2, Y - c / 2 + 2, c - 4, c - 4); if (i !== 4 && i !== 6) { g.fillStyle = '#000'; g.fillText(e, X, Y + 2); } });
+  },
   marble(g, w, h) {
     g.fillStyle = '#1f3d33'; g.fillRect(0, 0, w, h); const B = Math.min(w, h) * 0.86, x0 = (w - B) / 2, y0 = (h - B) / 2, f = B * 0.07, S = (B - f * 2) / 5;
     g.fillStyle = '#6b3f1f'; g.fillRect(x0, y0, B, B); g.fillStyle = '#e2bf8a'; g.fillRect(x0 + f, y0 + f, B - f * 2, B - f * 2);
@@ -389,6 +468,12 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '⚙️ Cỗ Máy Bí Ẩn', url: '/co-may-bi-an/', rows: (readJSON('cmba_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🍰 Chia Bánh Phân Số', url: '/chia-banh/', rows: (readJSON('cbps_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🚑 Ngõ Nhỏ Kẹt Xe', url: '/ngo-ket-xe/', rows: (readJSON('nnkx_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🏗️ Kiến Trúc Sư Nhí', url: '/kien-truc-su/', rows: (readJSON('ktsn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '✂️ Cắt Hoa Giấy Ngày Tết', url: '/cat-hoa-giay/', rows: (readJSON('chgt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🍊 Mâm Ngũ Quả', url: '/mam-ngu-qua/', rows: (readJSON('mnq_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🪵 Bi Lăn Mê Cung Gỗ', url: '/bi-lan-me-cung/', rows: (readJSON('blmc_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🌱 Vườn Rau Tính Toán', url: '/vuon-rau/', rows: (readJSON('vrtt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🕐 Đồng Hồ Ga Tàu', url: '/dong-ho-ga/', rows: (readJSON('dhgt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -421,11 +506,15 @@ const BOARDS = [
 const CATS = { 'tri-tue': ['🧠', 'Trí tuệ', 'var(--tri)'], 'sang-tao': ['🎨', 'Sáng tạo', 'var(--sang)'], 'van-dong': ['🏃', 'Vận động', 'var(--van)'] };
 const catOf = gm => gm.badge === 'SÁNG TẠO' ? 'sang-tao' : (gm.badge === 'VẬN ĐỘNG' || !gm.badge) ? 'van-dong' : 'tri-tue';
 const grid = document.getElementById('grid');
+const slugOf = u => u.split('/').filter(Boolean)[0];
+function readStars() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('kstars_')) { const v = readJSON(k, null); if (v) o[k.slice(7)] = v; } } return o; }
+const STARS = readStars();
+function starChip(url) { const v = STARS[slugOf(url)]; if (!v || !v.max) return ''; return `<span class="stars${v.got ? '' : ' zero'}" title="Số sao bé đã đạt">⭐ ${v.got}/${v.max}</span>`; }
 const cards = GAMES.map(gm => {
   const cat = catOf(gm), [ci, cn, cc] = CATS[cat], isNew = gm.badge === 'MỚI';
   const skill = (gm.chips.find(c => !/Chuột|Bàn tay|Cử chỉ|Ngón tay/.test(c)) || '');
   const a = document.createElement('a'); a.className = 'card'; a.href = gm.url; a.dataset.cat = cat; a.dataset.new = isNew ? 1 : ''; a.style.setProperty('--c', cc);
-  a.innerHTML = `${isNew ? '<span class="badge">MỚI</span>' : ''}<canvas class="thumb" aria-hidden="true"></canvas><span class="play-ic" aria-hidden="true">▶</span><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="meta"><span class="cat">${ci} ${cn}</span>${skill ? `<span class="skill">${skill}</span>` : ''}</div></div>`;
+  a.innerHTML = `${isNew ? '<span class="badge">MỚI</span>' : ''}<canvas class="thumb" aria-hidden="true"></canvas><span class="play-ic" aria-hidden="true">▶</span><div class="body"><h2 class="title">${gm.emoji} ${gm.title}</h2><p class="desc">${gm.desc}</p><div class="meta"><span class="cat">${ci} ${cn}</span>${starChip(gm.url)}${skill ? `<span class="skill">${skill}</span>` : ''}</div></div>`;
   a.title = gm.desc; grid.appendChild(a); return { a, gm };
 });
 function paint() {
@@ -449,6 +538,44 @@ sel.innerHTML = order.map(i => `<option value="${i}">${BOARDS[i].title}${BOARDS[
 function showBoard(i) { const b = BOARDS[i]; lbb.innerHTML = b.rows.length ? `<table>${b.rows.slice(0, 5).map((r, k) => `<tr><td>${['🥇', '🥈', '🥉'][k] || k + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>` : `<p class="empty">Chưa có ai trong bảng này. <a href="${b.url}" style="color:var(--gold)">Chơi ngay</a> để ghi tên đầu tiên!</p>`; }
 sel.addEventListener('change', () => showBoard(+sel.value)); showBoard(order[0]);
 if (innerWidth >= 900) document.getElementById('tips').open = true;
+
+/* ---------- Album nhãn dán: cứ 4 ⭐ mở 1 nhãn ---------- */
+const PER_STK = 4;
+const ALBUM = [
+  ['🐾 Con vật Việt Nam', [['🐃', 'Trâu', 'Bạn của nhà nông'], ['🐘', 'Voi', 'Sống ở Tây Nguyên'], ['🐯', 'Hổ', 'Chúa sơn lâm'], ['🐒', 'Voọc', 'Sống trên núi đá'], ['🦌', 'Sao la', 'Rất quý hiếm'], ['🐢', 'Rùa', 'Hồ Gươm, Hà Nội'], ['🐓', 'Gà Đông Tảo', 'Chân to xù xì'], ['🐟', 'Cá chép', 'Hoá rồng ngày xưa'], ['🦜', 'Vẹt', 'Biết bắt chước'], ['🐸', 'Ếch', 'Kêu ộp ộp khi mưa'], ['🦋', 'Bướm', 'Rừng Cúc Phương'], ['🐬', 'Cá heo', 'Thông minh, thân thiện'], ['🐻', 'Gấu ngựa', 'Có vệt trắng ở ngực'], ['🦉', 'Cú mèo', 'Thức đêm bắt chuột'], ['🐝', 'Ong', 'Làm ra mật ngọt'], ['🦀', 'Cua đồng', 'Bò ngang'], ['🐊', 'Cá sấu', 'Sông nước miền Tây'], ['🦎', 'Tắc kè', 'Kêu tắc… kè'], ['🐙', 'Bạch tuộc', 'Có 8 xúc tu'], ['🦢', 'Sếu đầu đỏ', 'Tràm Chim, Đồng Tháp']]],
+  ['🏞️ Danh lam Việt Nam', [['🏞️', 'Vịnh Hạ Long', 'Quảng Ninh'], ['🏯', 'Chùa Một Cột', 'Hà Nội'], ['📚', 'Văn Miếu', 'Trường học đầu tiên'], ['🏛️', 'Lăng Bác', 'Quảng trường Ba Đình'], ['🚩', 'Cột cờ Lũng Cú', 'Cực Bắc, Hà Giang'], ['⛰️', 'Fansipan', 'Nóc nhà Đông Dương'], ['🌾', 'Ruộng bậc thang', 'Mù Cang Chải'], ['🛶', 'Tràng An', 'Ninh Bình'], ['🕳️', 'Hang Sơn Đoòng', 'Hang lớn nhất thế giới'], ['👑', 'Kinh thành Huế', 'Cố đô Huế'], ['🐉', 'Cầu Rồng', 'Đà Nẵng, biết phun lửa'], ['🤲', 'Cầu Vàng', 'Bà Nà, Đà Nẵng'], ['🏮', 'Phố cổ Hội An', 'Phố đèn lồng'], ['🌊', 'Mũi Né', 'Đồi cát đỏ'], ['🌸', 'Đà Lạt', 'Thành phố ngàn hoa'], ['⛪', 'Nhà thờ Đức Bà', 'TP Hồ Chí Minh'], ['🏙️', 'Chợ Bến Thành', 'TP Hồ Chí Minh'], ['🛥️', 'Chợ nổi Cái Răng', 'Cần Thơ'], ['🏝️', 'Phú Quốc', 'Đảo ngọc'], ['🧭', 'Mũi Cà Mau', 'Cực Nam Tổ quốc']]],
+  ['🍜 Món ngon Việt Nam', [['🍜', 'Phở', 'Món nổi tiếng thế giới'], ['🥖', 'Bánh mì', 'Giòn rụm'], ['🍚', 'Cơm tấm', 'Sài Gòn'], ['🟩', 'Bánh chưng', 'Ăn ngày Tết'], ['🥮', 'Bánh Trung thu', 'Rằm tháng Tám'], ['🌯', 'Gỏi cuốn', 'Cuốn rau, tôm, bún'], ['🍲', 'Bún chả', 'Hà Nội'], ['🍳', 'Bánh xèo', 'Kêu xèo xèo'], ['🥟', 'Bánh bao', 'Mềm, nóng hổi'], ['🍡', 'Bánh trôi', 'Tết Hàn thực'], ['🍧', 'Chè', 'Ngọt mát'], ['🧃', 'Nước mía', 'Mát lạnh ngày hè'], ['🥥', 'Kẹo dừa', 'Bến Tre'], ['🥭', 'Xoài cát', 'Miền Tây'], ['🍉', 'Dưa hấu', 'Đỏ ngọt'], ['🍠', 'Khoai nướng', 'Thơm mùa đông'], ['🍢', 'Nem nướng', 'Nha Trang'], ['🍤', 'Bánh tôm', 'Hồ Tây'], ['🐟', 'Cá kho tộ', 'Đậm đà'], ['🍌', 'Chuối nếp nướng', 'Nam Bộ']]]
+];
+const ALL_STK = ALBUM.flatMap(c => c[1]);
+const totalStars = Object.values(STARS).reduce((s, v) => s + (v.got || 0), 0), unlockedN = Math.min(ALL_STK.length, Math.floor(totalStars / PER_STK));
+const seen = +(localStorage.getItem('album_seen') || 0);
+document.getElementById('albN').textContent = `${unlockedN}/${ALL_STK.length}`;
+if (unlockedN > seen) document.getElementById('btnAlbum').classList.add('glow');
+function openAlbum() {
+  let idx = 0; const body = ALBUM.map(([name, list]) => `<section class="coll"><h3>${name}</h3><div class="stk">${list.map(([e, n, f]) => { const i = idx++, ok = i < unlockedN, need = (i + 1) * PER_STK;
+    return ok ? `<div class="st${i >= seen ? ' new' : ''}" style="--r:${((i * 37) % 7 - 3) * 0.6}deg"><span class="e">${e}</span><span class="n">${n}</span><span class="f">${f}</span></div>` : `<div class="st lock"><span class="e">${e}</span><span class="n">🔒 ${need} ⭐</span></div>`; }).join('')}</div></section>`).join('');
+  document.getElementById('albBody').innerHTML = body;
+  const next = (unlockedN + 1) * PER_STK, prevT = unlockedN * PER_STK;
+  document.getElementById('albBar').style.width = unlockedN >= ALL_STK.length ? '100%' : Math.round((totalStars - prevT) / PER_STK * 100) + '%';
+  document.getElementById('albNote').textContent = unlockedN >= ALL_STK.length ? `Bé đã sưu tầm đủ ${ALL_STK.length} nhãn dán! Giỏi quá! 🎉` : `Bé có ${totalStars} ⭐. Còn ${next - totalStars} ⭐ nữa là mở nhãn dán tiếp theo. Chơi các game có sao để nhận thêm!`;
+  document.getElementById('album').showModal(); localStorage.setItem('album_seen', unlockedN); document.getElementById('btnAlbum').classList.remove('glow');
+}
+document.getElementById('btnAlbum').onclick = openAlbum; document.getElementById('albX').onclick = () => document.getElementById('album').close();
+document.getElementById('album').addEventListener('click', e => { if (e.target.id === 'album') e.target.close(); });
+
+/* ---------- Chơi không cần mạng + cài lên máy ---------- */
+const offl = document.getElementById('offl');
+if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
+  navigator.serviceWorker.register('/sw.js', { scope: '/' }).then(() => navigator.serviceWorker.ready).then(() => caches.keys()).then(ks => Promise.all(ks.map(k => caches.open(k).then(c => c.keys())))).then(ls => {
+    const urls = new Set(ls.flat().map(r => new URL(r.url).pathname)); const n = GAMES.filter(g => urls.has(g.url)).length;
+    offl.textContent = n ? `✅ Đã lưu ${n}/${GAMES.length} game trên máy – lần sau không có mạng vẫn chơi được.` : '⏳ Đang lưu game để chơi khi không có mạng…'; }).catch(() => { });
+}
+let deferredPrompt = null; const bi = document.getElementById('btnInstall');
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; bi.hidden = false; });
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+if (isIOS && !standalone) bi.hidden = false;
+bi.onclick = async () => { if (deferredPrompt) { deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; bi.hidden = true; } else if (isIOS) document.getElementById('iosd').showModal(); };
+addEventListener('appinstalled', () => { bi.hidden = true; });
 </script>
 </body>
 </html>
