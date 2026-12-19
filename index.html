@@ -185,6 +185,9 @@
    art: tên hàm vẽ ảnh minh hoạ bên dưới (hoặc để trống để dùng emoji)
    ======================================================================= */
 const GAMES = [
+  { url: '/may-tinh-cua-be/', title: 'Máy Tính Của Bé', emoji: '💻', art: 'pc', badge: 'MỚI',
+    desc: 'Đi cửa hàng mua CPU, RAM, ổ cứng, màn hình, bàn phím, chuột – đọc xem mỗi món làm gì. Về nhà lắp ráp, cắm dây điện, dây mạng, bật máy, sửa lỗi, tập gõ chữ, vẽ tranh, lên mạng an toàn và lập trình rùa vẽ hình.',
+    chips: ['💻 Bộ phận máy tính', '⌨️ Tập gõ', '🐢 Lập trình'] },
   { url: '/co-may-bi-an/', title: 'Cỗ Máy Bí Ẩn', emoji: '⚙️', art: 'machine', badge: 'MỚI',
     desc: 'Thả số vào cỗ máy, xem số nào chui ra – đoán luật bí mật! Chỉ dùng phép cộng, trừ: thêm 3, bớt 10, cộng hai bước… Rèn suy luận tìm quy luật.',
     chips: ['➕ Cộng trừ', '🔍 Tìm quy luật', '⚙️ 24 máy'] },
@@ -296,6 +299,14 @@ const ART = {
     g.fillStyle = '#fff3e0'; g.fillRect(0, 0, w, h); const S = Math.min(w, h) * 0.72, x = (w - S) / 2, y = (h - S) / 2; g.fillStyle = '#d32f2f'; g.fillRect(x, y, S, S); g.fillStyle = '#fff3e0';
     for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { g.beginPath(); g.moveTo(x + S / 2 + sx * S * 0.08, y + S / 2 + sy * S * 0.08); g.lineTo(x + S / 2 + sx * S * 0.32, y + S / 2 + sy * S * 0.12); g.lineTo(x + S / 2 + sx * S * 0.12, y + S / 2 + sy * S * 0.32); g.fill(); g.beginPath(); g.arc(x + S / 2 + sx * S * 0.33, y + S / 2 + sy * S * 0.33, S * 0.06, 0, Math.PI * 2); g.fill(); }
     g.setLineDash([5, 4]); g.strokeStyle = '#ffeb3b'; g.lineWidth = 2; g.beginPath(); g.moveTo(x + S / 2, y); g.lineTo(x + S / 2, y + S); g.moveTo(x, y + S / 2); g.lineTo(x + S, y + S / 2); g.stroke(); g.setLineDash([]);
+  },
+  pc(g, w, h) {
+    g.fillStyle = '#cfeefc'; g.fillRect(0, 0, w, h); const K = '#26213a', s = Math.min(w, h); g.lineWidth = 3; g.strokeStyle = K; g.lineJoin = 'round';
+    const R = (x, y, a, b, c) => { g.fillStyle = K; g.fillRect(x, y + 4, a, b); g.fillStyle = c; g.fillRect(x, y, a, b); g.strokeRect(x, y, a, b); };
+    g.fillStyle = '#e0a868'; g.fillRect(0, h * 0.78, w, h * 0.22); g.fillStyle = K; g.fillRect(0, h * 0.78 - 2, w, 3);
+    R(w / 2 - s * 0.05, h * 0.6, s * 0.1, h * 0.14, '#90a4ae'); R(w / 2 - s * 0.42, h * 0.12, s * 0.84, h * 0.5, '#37474f'); g.fillStyle = '#4fc3f7'; g.fillRect(w / 2 - s * 0.36, h * 0.17, s * 0.72, h * 0.4);
+    g.fillStyle = '#ffd54f'; g.font = `800 ${s * 0.12}px "Baloo 2", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('Xin chào!', w / 2, h * 0.37);
+    R(w / 2 - s * 0.38, h * 0.8, s * 0.6, h * 0.1, '#eceff1'); g.fillStyle = '#eceff1'; g.beginPath(); g.ellipse(w / 2 + s * 0.36, h * 0.85, s * 0.05, s * 0.07, 0, 0, Math.PI * 2); g.fill(); g.stroke();
   },
   tray(g, w, h) {
     const bg = g.createRadialGradient(w / 2, h / 2, 5, w / 2, h / 2, w); bg.addColorStop(0, '#8d2a14'); bg.addColorStop(1, '#3a0f07'); g.fillStyle = bg; g.fillRect(0, 0, w, h); const r = Math.min(w, h) * 0.44; g.fillStyle = '#d4a017'; g.beginPath(); g.arc(w / 2, h / 2, r, 0, Math.PI * 2); g.fill();
@@ -515,6 +526,7 @@ function readJSON(k, d) { try { return JSON.parse(localStorage.getItem(k)) || d;
 const chq = readJSON('chq_board', {}), dv2 = readJSON('dv2_board', []), cc = readJSON('cc_board', {}), xt = readJSON('xt_board', []), ht = readJSON('ht_board', {}), xc = readJSON('xc_board', []), dx = readJSON('dx_board', {});
 const fmtT = ms => { const m = Math.floor(ms / 60000), s = (ms % 60000) / 1000; return m + ':' + (s < 10 ? '0' : '') + s.toFixed(2); };
 const BOARDS = [
+  { title: '💻 Máy Tính Của Bé', url: '/may-tinh-cua-be/', rows: (readJSON('mtcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚙️ Cỗ Máy Bí Ẩn', url: '/co-may-bi-an/', rows: (readJSON('cmba_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🍰 Chia Bánh Phân Số', url: '/chia-banh/', rows: (readJSON('cbps_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🚑 Ngõ Nhỏ Kẹt Xe', url: '/ngo-ket-xe/', rows: (readJSON('nnkx_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
