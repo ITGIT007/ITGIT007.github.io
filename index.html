@@ -156,7 +156,7 @@
 <header>
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
-  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album nhãn dán <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button></div>
+  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album nhãn dán <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button><button class="hbtn2" id="btnFresh">🔄 Lấy bản mới nhất</button></div>
   <p class="offl" id="offl"></p>
 </header>
 <dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của bé</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
@@ -629,6 +629,11 @@ if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
     const urls = new Set(ls.flat().map(r => new URL(r.url).pathname)); const n = GAMES.filter(g => urls.has(g.url)).length;
     offl.textContent = n ? `✅ Đã lưu ${n}/${GAMES.length} game trên máy – lần sau không có mạng vẫn chơi được.` : '⏳ Đang lưu game để chơi khi không có mạng…'; }).catch(() => { });
 }
+/* Lấy bản mới nhất: xoá bản lưu cũ, tải lại toàn bộ game từ mạng */
+document.getElementById('btnFresh').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = '⏳ Đang lấy bản mới…';
+  try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (err) { }
+  try { await Promise.all(GAMES.map(g => fetch(g.url, { cache: 'reload' }).catch(() => { }))); await fetch('/', { cache: 'reload' }); } catch (err) { }
+  location.replace(location.pathname + '?moi=' + Date.now()); };
 let deferredPrompt = null; const bi = document.getElementById('btnInstall');
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredPrompt = e; bi.hidden = false; });
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
