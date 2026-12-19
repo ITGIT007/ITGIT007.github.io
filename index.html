@@ -127,6 +127,8 @@
   .hbtn2 { font:800 15px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); background:#ffd54f; border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink); padding:6px 14px; }
   .hbtn2.alt { color:var(--ink); background:var(--panel); border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink); }
   .hbtn2 b { background:rgba(42,29,20,.12); }
+  .hact { flex-wrap:nowrap; } .hact .hbtn2 { flex:0 1 auto; min-width:0; justify-content:center; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:520px) { .hact { gap:6px; } .hact .hbtn2 { flex:1 1 auto; font-size:12.5px; padding:6px 4px; gap:3px; border-width:2px; } .hbtn2 b { padding:0 5px; font-size:11px; } }
   @keyframes glow { 50% { box-shadow:0 4px 0 var(--ink), 0 0 0 7px rgba(255,255,255,.6); } }
   .offl { color:#2e7d32; font-weight:600; }
   .stars { color:#a86c00; background:rgba(255,193,7,.22); }
@@ -156,7 +158,7 @@
 <header>
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
-  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album nhãn dán <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button><button class="hbtn2" id="btnFresh">🔄 Lấy bản mới nhất</button></div>
+  <div class="hact"><button class="hbtn2" id="btnAlbum">📒 Album <b id="albN">0</b></button><button class="hbtn2 alt" id="btnInstall" hidden>📲 Cài lên máy</button><button class="hbtn2" id="btnFresh">🔄 Bản mới nhất</button></div>
   <p class="offl" id="offl"></p>
 </header>
 <dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của bé</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
@@ -630,7 +632,7 @@ if ('serviceWorker' in navigator && location.hostname.endsWith('github.io')) {
     offl.textContent = n ? `✅ Đã lưu ${n}/${GAMES.length} game trên máy – lần sau không có mạng vẫn chơi được.` : '⏳ Đang lưu game để chơi khi không có mạng…'; }).catch(() => { });
 }
 /* Lấy bản mới nhất: xoá bản lưu cũ, tải lại toàn bộ game từ mạng */
-document.getElementById('btnFresh').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = '⏳ Đang lấy bản mới…';
+document.getElementById('btnFresh').onclick = async e => { const b = e.currentTarget; b.disabled = true; b.textContent = '⏳ Đang tải…';
   try { if (window.caches) for (const k of await caches.keys()) await caches.delete(k); if (navigator.serviceWorker) for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch (err) { }
   try { await Promise.all(GAMES.map(g => fetch(g.url, { cache: 'reload' }).catch(() => { }))); await fetch('/', { cache: 'reload' }); } catch (err) { }
   location.replace(location.pathname + '?moi=' + Date.now()); };
