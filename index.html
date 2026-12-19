@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b2647">
+<meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Góc Game">
@@ -102,6 +102,53 @@
     .play-ic { display:none; }
     .extra { grid-template-columns:1fr; }
   }
+
+  /* ===== phong cách nhãn dán (giống trong game): nền sáng chấm bi, viền mực đậm, bóng cứng ===== */
+  :root { --ink:#2a1d14; --panel:#fff6df; --line:#2a1d14; --txt:#2a1d14; --mute:#6b5a48; --tri:#1e88e5; --sang:#d81b60; --van:#43a047; }
+  html, body { color:var(--txt); background:#ffd76a radial-gradient(circle, rgba(255,255,255,.55) 3px, transparent 3.5px) 0 0/34px 34px; background-attachment:fixed; }
+  .logo { color:#fff; background:none; -webkit-background-clip:border-box; background-clip:border-box; -webkit-text-stroke:2px var(--ink); paint-order:stroke fill; text-shadow:0 4px 0 var(--ink); filter:none; }
+  .tag { color:var(--ink); font-weight:600; }
+  .bar { background:linear-gradient(#ffd76af2 70%, #ffd76a00); }
+  .f { font:800 15px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); background:var(--panel); border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); padding:5px 13px; }
+  .f b { background:rgba(42,29,20,.1); }
+  .f[aria-pressed="true"] { background:#ff7043; color:#fff; border-color:var(--ink); }
+  .f[aria-pressed="true"] b { background:rgba(255,255,255,.3); }
+  .f:focus-visible, .card:focus-visible, summary:focus-visible, select:focus-visible { outline:3px solid #1e88e5; }
+  .card { background:var(--panel); border:3px solid var(--ink); border-radius:18px; box-shadow:0 6px 0 var(--ink); }
+  .card::before { display:none; }
+  .card:hover { transform:translateY(-3px); box-shadow:0 9px 0 var(--ink); border-color:var(--ink); }
+  .thumb { background:#fff; border-bottom:3px solid var(--ink); }
+  .title { font-weight:800; color:var(--ink); }
+  .desc { color:var(--mute); }
+  .cat { color:var(--c); filter:brightness(.8); }
+  .skill { color:var(--ink); background:rgba(42,29,20,.08); }
+  .badge { background:#e53935; border:2px solid var(--ink); box-shadow:0 2px 0 var(--ink); font-family:"Baloo 2", sans-serif; }
+  .play-ic { background:#ffd54f; color:var(--ink); border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); }
+  .hbtn2 { font:800 15px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); background:#ffd54f; border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink); padding:6px 14px; }
+  .hbtn2.alt { color:var(--ink); background:var(--panel); border:2.5px solid var(--ink); box-shadow:0 4px 0 var(--ink); }
+  .hbtn2 b { background:rgba(42,29,20,.12); }
+  @keyframes glow { 50% { box-shadow:0 4px 0 var(--ink), 0 0 0 7px rgba(255,255,255,.6); } }
+  .offl { color:#2e7d32; font-weight:600; }
+  .stars { color:#a86c00; background:rgba(255,193,7,.22); }
+  .stars.zero { color:var(--mute); background:rgba(42,29,20,.06); }
+  dialog { background:var(--panel); color:var(--ink); border:3px solid var(--ink); box-shadow:0 8px 0 var(--ink); }
+  dialog::backdrop { background:rgba(42,29,20,.55); }
+  .dhead { background:var(--panel); border-bottom:2.5px solid var(--ink); }
+  .dhead h2 { color:var(--ink); }
+  .xbtn { background:#fff; color:var(--ink); border:2.5px solid var(--ink); box-shadow:0 3px 0 var(--ink); }
+  .meter { background:rgba(42,29,20,.12); border:2px solid var(--ink); }
+  .st.lock { background:rgba(42,29,20,.06); color:var(--mute); border-color:rgba(42,29,20,.25); }
+  .ios { color:var(--mute); }
+  .box { background:var(--panel); border:3px solid var(--ink); box-shadow:0 5px 0 var(--ink); }
+  .box h3 { color:var(--ink); }
+  select { color:var(--ink); background:#fff; border:2px solid var(--ink); }
+  td { border-bottom:1px solid rgba(42,29,20,.12); }
+  td:last-child { color:#a86c00; }
+  .lbnote { color:var(--mute); }
+  details summary::after { color:var(--ink); }
+  details ul { color:var(--ink); }
+  footer { color:#6b5a48; }
+  @media (max-width:640px) { .card { box-shadow:0 4px 0 var(--ink); border-width:2.5px; } }
   @media (prefers-reduced-motion:reduce) { .wave { animation:none; } .card, .play-ic { transition:none; } }
 </style>
 </head>
