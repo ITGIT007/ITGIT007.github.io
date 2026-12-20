@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="ba1ae8f69b91">
+<meta name="build" content="626fb5818f1d">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -295,7 +295,7 @@
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
 </header>
-<dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của bé</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
+<dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của em</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
 <dialog id="iosd"><div class="dhead"><h2><span>📲 Cài lên iPhone / iPad</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><p class="ios">1. Mở trang này bằng <b>Safari</b>.<br>2. Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên ↑).<br>3. Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</p></div></dialog>
 <nav class="bar" aria-label="Lọc game"><div class="filters" id="filters"></div></nav>
 <nav id="bnav" aria-label="Điều hướng">
@@ -336,7 +336,7 @@
    ======================================================================= */
 const GAMES = [
   { url: '/xuong-lap-rap/', title: 'Xưởng Lắp Ráp Nhí', emoji: '🏭', art: 'xlrn', badge: 'MỚI',
-    desc: 'Dùng thước đo bộ phận trên bản vẽ, cầm ví tiền giấy đi mua đúng cỡ, lắp 24 đồ vật ở nhà và ở trường: đèn pin, quạt, xe đạp, vòi nước, gọt bút chì, cặp sách, máy tính cầm tay, bàn ghế… Bấm thử, tìm hiểu cách hoạt động. Màn sửa đồ: tìm chỗ hỏng, mua đồ thay, làm đúng cách an toàn.',
+    desc: 'Dùng thước đo bộ phận trên bản vẽ, cầm ví tiền giấy đi mua đúng cỡ, lắp 29 đồ vật ở nhà và ở trường: đèn pin, quạt, xe đạp, vòi nước, ổ cắm điện, máy xay sinh tố, dập ghim, cặp sách, cầu trượt… Bấm thử, tìm hiểu cách hoạt động. Màn sửa đồ: tìm chỗ hỏng, mua đồ thay, làm đúng cách an toàn.',
     chips: ['📏 Đo bằng thước', '🔧 Lắp và sửa', '⚡ An toàn'] },
   { url: '/ngay-dem-bon-mua/', title: 'Ngày Đêm Bốn Mùa', emoji: '🌗', art: 'ndbm', badge: 'MỚI',
     desc: 'Xoay Trái Đất để thấy vì sao có ngày và đêm, bình minh, hoàng hôn. Nhận ra mùa xuân, hạ, thu, đông; chọn quần áo hợp thời tiết; mùa mưa, mùa khô ở miền Nam.',
@@ -782,7 +782,7 @@ const grid = document.getElementById('grid');
 const slugOf = u => u.split('/').filter(Boolean)[0];
 function readStars() { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith('kstars_')) { const v = readJSON(k, null); if (v) o[k.slice(7)] = v; } } return o; }
 const STARS = readStars();
-function starChip(url) { const v = STARS[slugOf(url)]; if (!v || !v.max) return ''; return `<span class="stars${v.got ? '' : ' zero'}" title="Số sao bé đã đạt">⭐ ${v.got}/${v.max}</span>`; }
+function starChip(url) { const v = STARS[slugOf(url)]; if (!v || !v.max) return ''; return `<span class="stars${v.got ? '' : ' zero'}" title="Số sao đã đạt">⭐ ${v.got}/${v.max}</span>`; }
 const cards = GAMES.map(gm => {
   const cat = catOf(gm), [ci, cn, cc] = CATS[cat], isNew = gm.badge === 'MỚI';
   const skill = (gm.chips.find(c => !/Chuột|Bàn tay|Cử chỉ|Ngón tay/.test(c)) || '');
@@ -845,7 +845,7 @@ function openAlbum() {
   document.getElementById('albBody').innerHTML = body;
   const next = (unlockedN + 1) * PER_STK, prevT = unlockedN * PER_STK;
   document.getElementById('albBar').style.width = unlockedN >= ALL_STK.length ? '100%' : Math.round((totalStars - prevT) / PER_STK * 100) + '%';
-  document.getElementById('albNote').textContent = unlockedN >= ALL_STK.length ? `Bé đã sưu tầm đủ ${ALL_STK.length} nhãn dán! Giỏi quá! 🎉` : `Bé có ${totalStars} ⭐. Còn ${next - totalStars} ⭐ nữa là mở nhãn dán tiếp theo. Chơi các game có sao để nhận thêm!`;
+  document.getElementById('albNote').textContent = unlockedN >= ALL_STK.length ? `Em đã sưu tầm đủ ${ALL_STK.length} nhãn dán! Giỏi quá! 🎉` : `Em có ${totalStars} ⭐. Còn ${next - totalStars} ⭐ nữa là mở nhãn dán tiếp theo. Chơi các game có sao để nhận thêm!`;
   document.getElementById('album').showModal(); localStorage.setItem('album_seen', unlockedN); document.getElementById('btnAlbum').classList.remove('glow');
 }
 document.getElementById('btnAlbum').onclick = openAlbum; document.getElementById('albX').onclick = () => document.getElementById('album').close();
