@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="h1228ct01">
+<meta name="build" content="h1228nct1">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d3ecf9">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -338,8 +338,8 @@ const GAMES = [
     desc: 'Hứng quả, vớt thuyền giấy, kéo diều, ném thia lia, gặt lúa để tìm chữ viết đúng. 61 màn qua bảy vùng quê: nhìn che viết, tô chữ, xếp từ vào rổ, soát lỗi đoạn văn và sổ từ cần nhớ.',
     chips: ['✍️ Chính tả lớp 3', '🌬️ Trùm Gió Nghịch', '💌 61 bưu thiếp'] },
   { url: '/nha-cua-tu/', title: 'Nhà Của Từ', emoji: '🏠',
-    desc: 'Chọn nhà đúng cho từ, ghép câu, đặt dấu câu, tìm từ trái nghĩa: xếp đúng thì từ hoá thành hình sống động. 40 màn, mỗi màn làng thêm một ngôi nhà hoặc người bạn mới.',
-    chips: ['🏡 Từ và câu lớp 3', '🎭 Kể, hỏi, cảm, khiến', '🏮 40 cư dân làng'] },
+    desc: 'Chọn nhà đúng cho từ, ghép câu, đặt dấu câu, tìm từ trái nghĩa: xếp đúng thì từ hoá thành hình sống động. 60 màn, thử thách 60 giây và tự đặt câu cho cả làng diễn lại.',
+    chips: ['🏡 Từ và câu lớp 3', '🎭 Kể, hỏi, cảm, khiến', '🏮 60 màn'] },
   { url: '/bep-cua-ba/', title: 'Bếp Của Bà', emoji: '👵',
     desc: 'Vào bếp cùng bà nấu 40 món Việt: cân gạo bằng cân đồng hồ, rót nước đúng vạch, khuấy, nắn viên, canh lửa, hẹn giờ. Luyện g, kg, ml, l, °C và cộng trừ. Có sổ công thức và mâm cỗ Tết.',
     chips: ['⚖️ Cân, đong thật', '🍲 40 món Việt', '📖 Sổ công thức'] },
@@ -508,7 +508,7 @@ const catOf = gm => { const sl = slugOf(gm.url); for (const k in SUBJ) if (SUBJ[
 /* Nhãn MỚI: chỉ 8 game ra sau cùng (thêm game mới vào đầu dãy, bỏ bớt cuối dãy) */
 const NEWEST = 'dong-nuoc-gieng-lang gian-hang-may-rui mat-thu-tham-hiem theu-mot-net tranh-bo-ruong pho-den-ghi-nho xuong-lap-rap ngay-dem-bon-mua'.split(' ');
 /* Số màn của từng game, hiện khi chưa chơi lần nào */
-const LVN = { 'ban-do-kho-bau': 25, 'bang-chuyen-phan-loai': 40, 'bep-cua-ba': 40, 'bi-lan-me-cung': 29, 'can-thang-bang': 25, 'cat-hoa-giay': 24, 'cau-thang-domino': 24, 'chia-banh': 24, 'chinh-ta-nhanh-tay': 61, 'cho-que': 25, 'co-may-bi-an': 24, 'den-long-guong': 33, 'dong-ho-ga': 25, 'dong-nuoc-gieng-lang': 24, 'gian-hang-may-rui': 24, 'hoa-si-bong': 20, 'kien-truc-su': 24, 'mach-nuoc': 70, 'mam-ngu-qua': 28, 'mat-thu-tham-hiem': 24, 'may-tinh-cua-be': 50, 'ngay-dem-bon-mua': 40, 'ngo-ket-xe': 60, 'nha-cua-tu': 40, 'nha-kho': 24, 'nha-khoa-hoc-nhi': 40, 'pho-den-ghi-nho': 24, 'robot-lap-trinh': 60, 'tham-tu-vuon-thu': 30, 'theu-mot-net': 60, 'tho-moc-nhi': 40, 'tranh-bo-ruong': 24, 'tuan-tra-an-toan': 40, 'vuon-rau': 24, 'xep-hang-len-tau': 24, 'xuong-lap-rap': 52, 'xay-cau': 72, 'ban-xe-tang': 30, 'dao-vang-2': 30 };
+const LVN = { 'ban-do-kho-bau': 25, 'bang-chuyen-phan-loai': 40, 'bep-cua-ba': 40, 'bi-lan-me-cung': 29, 'can-thang-bang': 25, 'cat-hoa-giay': 24, 'cau-thang-domino': 24, 'chia-banh': 24, 'chinh-ta-nhanh-tay': 61, 'cho-que': 25, 'co-may-bi-an': 24, 'den-long-guong': 33, 'dong-ho-ga': 25, 'dong-nuoc-gieng-lang': 24, 'gian-hang-may-rui': 24, 'hoa-si-bong': 20, 'kien-truc-su': 24, 'mach-nuoc': 70, 'mam-ngu-qua': 28, 'mat-thu-tham-hiem': 24, 'may-tinh-cua-be': 50, 'ngay-dem-bon-mua': 40, 'ngo-ket-xe': 60, 'nha-cua-tu': 60, 'nha-kho': 24, 'nha-khoa-hoc-nhi': 40, 'pho-den-ghi-nho': 24, 'robot-lap-trinh': 60, 'tham-tu-vuon-thu': 30, 'theu-mot-net': 60, 'tho-moc-nhi': 40, 'tranh-bo-ruong': 24, 'tuan-tra-an-toan': 40, 'vuon-rau': 24, 'xep-hang-len-tau': 24, 'xuong-lap-rap': 52, 'xay-cau': 72, 'ban-xe-tang': 30, 'dao-vang-2': 30 };
 const NOTE = { 'am-nhac-ban-tay': '15 bài hát', 'thanh-pho-nho': 'Xây dựng tự do', 'cau-ca': '57 loài cá', 'chem-hoa-qua': 'Đua điểm cao', 'dua-xe': '13 đường đua', 'hung-trung': 'Đua điểm cao' };
 const $ = id => document.getElementById(id), ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function slugOf(u) { return u.split('/').filter(Boolean)[0]; }
