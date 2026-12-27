@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="h1227hoa05a">
+<meta name="build" content="h1228dv01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d3ecf9">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -503,7 +503,7 @@ const BOARDS = [
 ];
 const CATS = { toan: 'Toán', tiengviet: 'Tiếng Việt', tuduy: 'Tư duy', khoahoc: 'Khoa học', nghethuat: 'Âm nhạc, mỹ thuật', vandong: 'Vận động' };
 const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau gian-hang-may-rui dong-nuoc-gieng-lang', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu mat-thu-tham-hiem', tuduy: 'pho-den-ghi-nho tranh-bo-ruong theu-mot-net ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
-  khoahoc: 'xuong-lap-rap ngay-dem-bon-mua bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau dao-vang-2', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
+  khoahoc: 'xuong-lap-rap ngay-dem-bon-mua bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
 const catOf = gm => { const sl = slugOf(gm.url); for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 /* Nhãn MỚI: chỉ 8 game ra sau cùng (thêm game mới vào đầu dãy, bỏ bớt cuối dãy) */
 const NEWEST = 'dong-nuoc-gieng-lang gian-hang-may-rui mat-thu-tham-hiem theu-mot-net tranh-bo-ruong pho-den-ghi-nho xuong-lap-rap ngay-dem-bon-mua'.split(' ');
