@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="h1228nct1">
+<meta name="build" content="h1228qd01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d3ecf9">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -307,6 +307,9 @@ const GAMES = [
   { url: '/pho-den-ghi-nho/', title: 'Phố Đèn Ghi Nhớ', emoji: '🏮',
     desc: 'Phố cổ lần lượt lên đèn, mỗi chiếc một nốt nhạc. Nhớ đúng thứ tự rồi thắp lại, về sau còn phải thắp ngược và nhớ đèn đổi chỗ.',
     chips: ['🧠 Trí nhớ', '🎵 Nốt nhạc', '🏮 24 màn'] },
+  { url: '/que-diem/', title: 'Que Diêm Thông Minh', emoji: '🪵',
+    desc: 'Phép tính xếp bằng que diêm đang sai, chuyển một que cho đúng. 60 màn, đề mới mỗi ngày và tự ra đề đố bạn.',
+    chips: ['➕ Phép tính', '🧠 60 màn', '📅 Đề hôm nay'] },
   { url: '/tranh-bo-ruong/', title: 'Tranh Bờ Ruộng', emoji: '🌾',
     desc: 'Mỗi lượt đắp một đoạn bờ, ai khép kín thửa ruộng thì được trồng lúa. Đấu trí với Bác Trâu, Chú Cò, Cụ Rùa hoặc hai người cùng chơi.',
     chips: ['♟️ Chiến thuật', '👫 2 người chơi', '🌾 24 ruộng'] },
@@ -464,6 +467,7 @@ const BOARDS = [
   { title: '🍊 Mâm Ngũ Quả', url: '/mam-ngu-qua/', rows: (readJSON('mnq_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🪵 Bi Lăn Mê Cung Gỗ', url: '/bi-lan-me-cung/', rows: (readJSON('blmc_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏮 Phố Đèn Ghi Nhớ', url: '/pho-den-ghi-nho/', rows: (readJSON('pdgn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🪵 Que Diêm Thông Minh', url: '/que-diem/', rows: (readJSON('qdtm_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🌾 Tranh Bờ Ruộng', url: '/tranh-bo-ruong/', rows: (readJSON('tbrg_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🧵 Thêu Một Nét', url: '/theu-mot-net/', rows: (readJSON('tmnt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🔐 Mật Thư Thám Hiểm', url: '/mat-thu-tham-hiem/', rows: (readJSON('mtth_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
@@ -502,13 +506,13 @@ const BOARDS = [
   { title: '⛏️ Đào Vàng 2', url: '/dao-vang-2/', rows: (Array.isArray(dv2) ? dv2 : []).map(e => [e.n + ' · màn ' + e.l, e.s + ' 💰']) }
 ];
 const CATS = { toan: 'Toán', tiengviet: 'Tiếng Việt', tuduy: 'Tư duy', khoahoc: 'Khoa học', nghethuat: 'Âm nhạc, mỹ thuật', vandong: 'Vận động' };
-const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau gian-hang-may-rui dong-nuoc-gieng-lang', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu mat-thu-tham-hiem', tuduy: 'pho-den-ghi-nho tranh-bo-ruong theu-mot-net ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
+const SUBJ = { toan: 'bep-cua-ba tho-moc-nhi co-may-bi-an chia-banh vuon-rau dong-ho-ga cho-que kien-truc-su ban-do-kho-bau gian-hang-may-rui dong-nuoc-gieng-lang', tiengviet: 'chinh-ta-nhanh-tay nha-cua-tu mat-thu-tham-hiem', tuduy: 'que-diem pho-den-ghi-nho tranh-bo-ruong theu-mot-net ngo-ket-xe mam-ngu-qua bi-lan-me-cung cau-thang-domino nha-kho tham-tu-vuon-thu xep-hang-len-tau mach-nuoc',
   khoahoc: 'xuong-lap-rap ngay-dem-bon-mua bang-chuyen-phan-loai tuan-tra-an-toan nha-khoa-hoc-nhi may-tinh-cua-be robot-lap-trinh den-long-guong can-thang-bang xay-cau', nghethuat: 'am-nhac-ban-tay cat-hoa-giay hoa-si-bong thanh-pho-nho' };
 const catOf = gm => { const sl = slugOf(gm.url); for (const k in SUBJ) if (SUBJ[k].split(' ').includes(sl)) return k; return 'vandong'; };
 /* Nhãn MỚI: chỉ 8 game ra sau cùng (thêm game mới vào đầu dãy, bỏ bớt cuối dãy) */
-const NEWEST = 'dong-nuoc-gieng-lang gian-hang-may-rui mat-thu-tham-hiem theu-mot-net tranh-bo-ruong pho-den-ghi-nho xuong-lap-rap ngay-dem-bon-mua'.split(' ');
+const NEWEST = 'que-diem dong-nuoc-gieng-lang gian-hang-may-rui mat-thu-tham-hiem theu-mot-net tranh-bo-ruong pho-den-ghi-nho xuong-lap-rap'.split(' ');
 /* Số màn của từng game, hiện khi chưa chơi lần nào */
-const LVN = { 'ban-do-kho-bau': 25, 'bang-chuyen-phan-loai': 40, 'bep-cua-ba': 40, 'bi-lan-me-cung': 29, 'can-thang-bang': 25, 'cat-hoa-giay': 24, 'cau-thang-domino': 24, 'chia-banh': 24, 'chinh-ta-nhanh-tay': 61, 'cho-que': 25, 'co-may-bi-an': 24, 'den-long-guong': 33, 'dong-ho-ga': 25, 'dong-nuoc-gieng-lang': 24, 'gian-hang-may-rui': 24, 'hoa-si-bong': 20, 'kien-truc-su': 24, 'mach-nuoc': 70, 'mam-ngu-qua': 28, 'mat-thu-tham-hiem': 24, 'may-tinh-cua-be': 50, 'ngay-dem-bon-mua': 40, 'ngo-ket-xe': 60, 'nha-cua-tu': 60, 'nha-kho': 24, 'nha-khoa-hoc-nhi': 40, 'pho-den-ghi-nho': 24, 'robot-lap-trinh': 60, 'tham-tu-vuon-thu': 30, 'theu-mot-net': 60, 'tho-moc-nhi': 40, 'tranh-bo-ruong': 24, 'tuan-tra-an-toan': 40, 'vuon-rau': 24, 'xep-hang-len-tau': 24, 'xuong-lap-rap': 52, 'xay-cau': 72, 'ban-xe-tang': 30, 'dao-vang-2': 30 };
+const LVN = { 'ban-do-kho-bau': 25, 'bang-chuyen-phan-loai': 40, 'bep-cua-ba': 40, 'bi-lan-me-cung': 29, 'can-thang-bang': 25, 'cat-hoa-giay': 24, 'cau-thang-domino': 24, 'chia-banh': 24, 'chinh-ta-nhanh-tay': 61, 'cho-que': 25, 'co-may-bi-an': 24, 'den-long-guong': 33, 'dong-ho-ga': 25, 'dong-nuoc-gieng-lang': 24, 'gian-hang-may-rui': 24, 'hoa-si-bong': 20, 'kien-truc-su': 24, 'mach-nuoc': 70, 'mam-ngu-qua': 28, 'mat-thu-tham-hiem': 24, 'may-tinh-cua-be': 50, 'ngay-dem-bon-mua': 40, 'ngo-ket-xe': 60, 'nha-cua-tu': 60, 'nha-kho': 24, 'nha-khoa-hoc-nhi': 40, 'pho-den-ghi-nho': 24, 'que-diem': 60, 'robot-lap-trinh': 60, 'tham-tu-vuon-thu': 30, 'theu-mot-net': 60, 'tho-moc-nhi': 40, 'tranh-bo-ruong': 24, 'tuan-tra-an-toan': 40, 'vuon-rau': 24, 'xep-hang-len-tau': 24, 'xuong-lap-rap': 52, 'xay-cau': 72, 'ban-xe-tang': 30, 'dao-vang-2': 30 };
 const NOTE = { 'am-nhac-ban-tay': '15 bài hát', 'thanh-pho-nho': 'Xây dựng tự do', 'cau-ca': '57 loài cá', 'chem-hoa-qua': 'Đua điểm cao', 'dua-xe': '13 đường đua', 'hung-trung': 'Đua điểm cao' };
 const $ = id => document.getElementById(id), ic = n => `<svg class="ic" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 function slugOf(u) { return u.split('/').filter(Boolean)[0]; }
@@ -530,7 +534,7 @@ function progHTML(s) { const p = progOf(s), rest = NOTE[s] || (LVN[s] ? LVN[s] +
   if (p.txt) return p.txt + (p.part ? bar(p.part) : ''); if (p.done) return p.done >= p.max ? `Xong ${p.max} màn${bar(1)}` : `${p.done}/${p.max} màn${bar(p.done / p.max)}`;
   return p.got ? `Đã có ${p.got} sao` : p.max ? p.max + ' màn' : rest; }
 function nextTxt(s) { const p = progOf(s); return p.txt ? p.txt : p.max ? (p.done >= p.max ? `Đã qua hết ${p.max} màn` : `${p.done ? 'Tiếp màn' : 'Màn'} ${p.done + 1}/${p.max}`) : NOTE[s] || 'Chơi tiếp'; }
-const CV = "2712b"; // đổi mỗi khi thay ảnh bìa để điện thoại không giữ ảnh cũ
+const CV = "2812a"; // đổi mỗi khi thay ảnh bìa để điện thoại không giữ ảnh cũ
 const img = (s, eager) => `<img src="/covers/${s}.webp?v=${CV}" width="960" height="600" alt="" decoding="async"${eager ? '' : ' loading="lazy"'} onerror="noImg(this)">`;
 function noImg(im) { const g = byS[(im.src.match(/covers\/([^.]+)/) || [])[1]], b = document.createElement('span'); b.className = 'noimg'; b.textContent = g ? g.emoji : '🎮'; im.replaceWith(b); }
 const ttl = (g, t) => `<${t} class="title"><span class="em">${g.emoji} </span>${escH(g.title)}</${t}>`;
