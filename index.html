@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="f905dfe3d99c">
+<meta name="build" content="h1227glass01">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffd76a">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -182,6 +182,37 @@
   .fav.pop { animation:favPop .4s cubic-bezier(.3,1.8,.5,1); } @keyframes favPop { 40% { transform:scale(1.35); } }
   .play-ic { top:54px; }
   @media (max-width:640px) { .fav { width:32px; height:32px; font-size:15px; top:5px; right:5px; } .crow { grid-template-columns:1fr; gap:8px; } .cc .ce { font-size:26px; } }
+
+  /* ===== bố cục gọn ===== */
+  header { padding:max(12px, env(safe-area-inset-top)) 16px 2px; flex-wrap:nowrap; }
+  .hico { display:flex; gap:8px; margin-left:auto; flex:none; }
+  .hi { display:flex; align-items:center; gap:6px; height:44px; padding:0 14px; border-radius:999px; border:2.5px solid var(--ink); background:var(--panel); box-shadow:0 3px 0 var(--ink); font:800 15px "Baloo 2", "Segoe UI", sans-serif; color:var(--ink); cursor:pointer; }
+  .hi:active { transform:translateY(2px); box-shadow:0 1px 0 var(--ink); } .hi:focus-visible { outline:3px solid #1e88e5; }
+  .bar { padding:8px 0 6px; background:linear-gradient(#ffd76a 82%, #ffd76a00); backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .filters { padding-bottom:5px; }
+  main { padding-top:2px; padding-bottom:calc(92px + env(safe-area-inset-bottom)); }
+  #cont { margin:0 0 12px; } .ctit { margin:0 0 4px; font-size:17px; }
+  .tipl { margin:0; padding-left:20px; font-size:16px; line-height:1.55; } .tipl li + li { margin-top:8px; }
+  #rankd, #tipsd { width:min(560px, 94vw); } #rankd select { width:100%; font-size:16px; padding:10px 12px; margin-bottom:8px; }
+  @media (max-width:640px) {
+    header { gap:8px; } .tag { display:none; } .logo { font-size:clamp(25px, 7.6vw, 34px); white-space:nowrap; }
+    .hi { width:44px; padding:0; justify-content:center; font-size:21px; } .hi span { display:none; }
+    .crow { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; margin:0 -16px; padding:0 16px 5px; scroll-snap-type:x proximity; scroll-padding-left:16px; } .crow::-webkit-scrollbar { display:none; }
+    .cc { flex:0 0 auto; width:min(205px, 56vw); scroll-snap-align:start; padding:5px 10px 5px 8px; gap:8px; border-width:2.5px; border-left-width:8px; border-radius:14px; box-shadow:0 3px 0 var(--ink); } .cc .cp { display:none; } .cc b { font-size:15px; line-height:1.3; } .cc small { font-size:12.5px; line-height:1.3; white-space:nowrap; }
+    .card.solo { grid-column:1 / -1; flex-direction:row; } .card.solo .thumb { width:50%; flex:none; border-bottom:0; border-right:2.5px solid var(--ink); } .card.solo .body { justify-content:center; padding:10px 14px; } .card.solo .meta { margin-top:0; }
+  }
+
+  @media (max-width:360px) { header { padding-left:12px; padding-right:12px; } .logo { font-size:22px; -webkit-text-stroke-width:1.5px; } }
+  /* ===== thanh menu kiểu kính trong ===== */
+  #bnav { gap:2px; padding:5px; border-radius:999px; border:1px solid rgba(255,255,255,.65); background:linear-gradient(180deg, rgba(255,255,255,.46), rgba(255,255,255,.26));
+    -webkit-backdrop-filter:blur(14px) saturate(150%) brightness(1.06); backdrop-filter:blur(14px) saturate(150%) brightness(1.06);
+    box-shadow:0 10px 30px rgba(42,29,20,.24), 0 2px 6px rgba(42,29,20,.12), inset 0 1.5px 1px rgba(255,255,255,.95), inset 0 -1.5px 2px rgba(255,255,255,.45), inset 0 0 14px rgba(255,255,255,.25); }
+  .navb { border-radius:999px; text-shadow:0 0 6px rgba(255,255,255,.95), 0 0 2px rgba(255,255,255,.9); transition:transform .15s; } .navb:active { transform:scale(.94); }
+  .navb .ni { text-shadow:none; filter:drop-shadow(0 1px 2px rgba(42,29,20,.25)); }
+  .navb.on { background:rgba(255,255,255,.5); box-shadow:inset 0 1px 1px rgba(255,255,255,.95), inset 0 0 0 1px rgba(255,255,255,.5), 0 2px 8px rgba(42,29,20,.14); }
+  .navb b { border:1.5px solid #fff; text-shadow:none; }
+  @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) { #bnav { background:rgba(255,246,223,.94); } }
+  @media (prefers-reduced-transparency:reduce) { #bnav { background:rgba(255,246,223,.96); } }
 </style>
 </head>
 <body>
@@ -294,6 +325,7 @@
 <header>
   <h1 class="logo">Góc Game Cử Chỉ</h1>
   <p class="tag"><span class="wave">✋</span> Chơi bằng bàn tay qua camera, hoặc chuột và chạm trên điện thoại</p>
+  <div class="hico"><button class="hi" id="btnRank" aria-label="Bảng xếp hạng" title="Bảng xếp hạng">🥇<span>Xếp hạng</span></button><button class="hi" id="btnTips" aria-label="Mẹo chơi bằng camera" title="Mẹo chơi bằng camera">💡<span>Mẹo chơi</span></button></div>
 </header>
 <dialog id="album" aria-labelledby="albT"><div class="dhead"><h2 id="albT"><span>📒 Album nhãn dán của em</span><button class="xbtn" id="albX" aria-label="Đóng">✕</button></h2><div class="meter"><i id="albBar"></i></div><p class="mnote" id="albNote"></p></div><div class="dbody" id="albBody"></div></dialog>
 <dialog id="iosd"><div class="dhead"><h2><span>📲 Cài lên iPhone / iPad</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><p class="ios">1. Mở trang này bằng <b>Safari</b>.<br>2. Bấm nút <b>Chia sẻ</b> (hình ô vuông có mũi tên ↑).<br>3. Chọn <b>Thêm vào MH chính</b>, rồi bấm <b>Thêm</b>.</p></div></dialog>
@@ -311,21 +343,16 @@
   <label class="tog"><input type="checkbox" id="vibeT"> 📳 Rung nhẹ khi chạm đúng, sai (điện thoại Android)</label>
   <p class="offl" id="offl"></p>
 </div></dialog>
+<dialog id="rankd" aria-labelledby="rankT"><div class="dhead"><h2 id="rankT"><span>🥇 Bảng xếp hạng</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><select id="lbsel" aria-label="Chọn game"></select><div id="lbbody"></div><p class="lbnote">Điểm lưu trên trình duyệt của máy này.</p></div></dialog>
+<dialog id="tipsd" aria-labelledby="tipsT"><div class="dhead"><h2 id="tipsT"><span>💡 Mẹo dùng camera</span><button class="xbtn" onclick="this.closest('dialog').close()" aria-label="Đóng">✕</button></h2></div><div class="dbody"><ul class="tipl">
+  <li>Khi trình duyệt hỏi, bấm <b>Cho phép</b> dùng camera. Hình ảnh chỉ xử lý trên máy bạn, không gửi đi đâu.</li>
+  <li>Ngồi cách camera 0,5–1 m, đủ ánh sáng, để cả bàn tay nằm trong khung hình.</li>
+  <li>Nên dùng Chrome hoặc Edge bản mới. Trên điện thoại dùng camera trước.</li>
+</ul></div></dialog>
 <main>
   <section id="cont" hidden><h2 class="ctit">▶️ Chơi tiếp</h2><div class="crow" id="crow"></div></section>
   <div class="grid" id="grid"></div>
-  <div class="extra">
-    <section class="box"><div class="lbhead"><h3>🏆 Bảng xếp hạng</h3><select id="lbsel" aria-label="Chọn game"></select></div><div id="lbbody"></div><p class="lbnote">Điểm lưu trên trình duyệt của máy này.</p></section>
-    <details class="box" id="tips"><summary><h3>💡 Mẹo chơi bằng camera</h3></summary>
-      <ul>
-        <li>Khi trình duyệt hỏi, bấm <b>Cho phép</b> dùng camera. Hình ảnh chỉ xử lý trên máy bạn, không gửi đi đâu.</li>
-        <li>Ngồi cách camera 0,5–1 m, đủ ánh sáng, để cả bàn tay nằm trong khung hình.</li>
-        <li>Nên dùng Chrome hoặc Edge bản mới. Trên điện thoại dùng camera trước.</li>
-      </ul>
-    </details>
-  </div>
 </main>
-<footer>Làm bằng HTML5 Canvas, Web Audio và MediaPipe. Chúc bạn chơi vui!</footer>
 
 <script>
 'use strict';
@@ -851,7 +878,8 @@ grid.addEventListener('click', e => { const b = e.target.closest('.fav'); if (!b
   FAV = FAV.includes(sl) ? FAV.filter(x => x !== sl) : [sl, ...FAV]; try { localStorage.setItem('apf_fav', JSON.stringify(FAV)); } catch (er) { } if (window.apfVibe) apfVibe(15);
   b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); applyFav(); const f = fbox.querySelector('[aria-pressed=true]'); if (f) setFilter(f.dataset.f); renderCont(); });
 fbox.innerHTML = FILTERS.map(([f, n]) => `<button class="f" data-f="${f}" aria-pressed="false">${n} <b>${cards.filter(c => match(f, c.a)).length}</b></button>`).join('');
-function setFilter(f) { fbox.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(({ a }) => a.hidden = !match(f, a)); try { localStorage.setItem('home_filter', f); } catch (e) { } requestAnimationFrame(paint); }
+function oddCard() { const v = [...grid.children].filter(a => !a.hidden); [...grid.children].forEach(a => { const on = v.length % 2 === 1 && a === v[v.length - 1]; if (a.classList.contains('solo') !== on) { a.classList.toggle('solo', on); delete a.dataset.painted; } }); }
+function setFilter(f) { fbox.querySelectorAll('.f').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === f)); cards.forEach(({ a }) => a.hidden = !match(f, a)); oddCard(); try { localStorage.setItem('home_filter', f); } catch (e) { } requestAnimationFrame(paint); }
 fbox.addEventListener('click', e => { const b = e.target.closest('.f'); if (b) setFilter(b.dataset.f); });
 applyFav(); let f0 = 'all'; try { f0 = localStorage.getItem('home_filter') || 'all'; } catch (e) { } if (!FILTERS.some(x => x[0] === f0)) f0 = 'all'; setFilter(f0);
 function renderCont() { let rec = []; try { rec = JSON.parse(localStorage.getItem('apf_recent') || '[]'); } catch (e) { }
@@ -866,9 +894,8 @@ let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() 
 const sel = document.getElementById('lbsel'), lbb = document.getElementById('lbbody');
 const order = BOARDS.map((b, i) => i).sort((x, y) => (BOARDS[y].rows.length > 0) - (BOARDS[x].rows.length > 0));
 sel.innerHTML = order.map(i => `<option value="${i}">${BOARDS[i].title}${BOARDS[i].rows.length ? '' : ' (trống)'}</option>`).join('');
-function showBoard(i) { const b = BOARDS[i]; lbb.innerHTML = b.rows.length ? `<table>${b.rows.slice(0, 5).map((r, k) => `<tr><td>${['🥇', '🥈', '🥉'][k] || k + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>` : `<p class="empty">Chưa có ai trong bảng này. <a href="${b.url}" style="color:var(--gold)">Chơi ngay</a> để ghi tên đầu tiên!</p>`; }
+function showBoard(i) { const b = BOARDS[i]; lbb.innerHTML = b.rows.length ? `<table>${b.rows.slice(0, 5).map((r, k) => `<tr><td>${['🥇', '🥈', '🥉'][k] || k + 1}</td><td>${escH(r[0])}</td><td>${r[1]}</td></tr>`).join('')}</table>` : `<p class="empty">Chưa có ai trong bảng này. <a href="${b.url}" style="color:#8a4f00;font-weight:700">Chơi ngay</a> để ghi tên đầu tiên!</p>`; }
 sel.addEventListener('change', () => showBoard(+sel.value)); showBoard(order[0]);
-if (innerWidth >= 900) document.getElementById('tips').open = true;
 
 /* ---------- Album nhãn dán: cứ 4 ⭐ mở 1 nhãn ---------- */
 const PER_STK = 4;
@@ -921,7 +948,9 @@ document.getElementById('navAch').onclick = () => { const rows = GAMES.map(g => 
   document.getElementById('achB').innerHTML = `<div class="achTop"><span>⭐ ${totalStars} sao</span><span>🎮 ${played}/${GAMES.length} game đã chơi</span><span>📒 ${unlockedN}/${ALL_STK.length} nhãn dán</span></div>` +
     rows.map(r => `<div class="achRow"><a href="${r.g.url}">${r.g.emoji} ${escH(r.g.title)}</a><div class="achBar"><i style="width:${r.max ? Math.min(100, r.got / r.max * 100) : 0}%"></i></div><span class="n">⭐ ${r.got}</span></div>`).join('');
   document.getElementById('achd').showModal(); };
-['achd', 'setd'].forEach(id => document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
+document.getElementById('btnRank').onclick = () => document.getElementById('rankd').showModal();
+document.getElementById('btnTips').onclick = () => document.getElementById('tipsd').showModal();
+['achd', 'setd', 'rankd', 'tipsd'].forEach(id => document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) e.target.close(); }));
 const vt = document.getElementById('vibeT'); vt.checked = localStorage.getItem('apf_vibe') !== '0'; vt.onchange = () => { localStorage.setItem('apf_vibe', vt.checked ? '1' : '0'); if (vt.checked && window.apfVibe) apfVibe(30); };
 </script>
 </body>
