@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="h1227canh03">
+<meta name="build" content="h1227hoa04">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d3ecf9">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -358,8 +358,8 @@ const GAMES = [
   { url: '/chia-banh/', title: 'Chia Bánh Phân Số', emoji: '🍰',
     desc: 'Cắt bánh thành các phần bằng nhau, tô màu một phần hai, một phần ba, một phần tư… Học phân số đơn giản bằng hình ảnh, không cần tính chia.',
     chips: ['🍰 Phân số', '👀 Bằng hình ảnh', '🎂 24 màn'] },
-  { url: '/ngo-ket-xe/', title: 'Ngõ Nhỏ Kẹt Xe', emoji: '🚑',
-    desc: 'Phố cổ, khu chợ, hẻm Sài Gòn, phố đêm mưa… ngõ nào cũng chật cứng xe! Trượt từng chiếc mở đường cho xe cứu thương, xe cứu hoả. Có đèn giao thông, thanh chắn, rào chắn và ngõ hai lối ra.',
+  { url: '/ngo-ket-xe/', title: 'Ngõ Nhỏ Kẹt Xe', emoji: '🚒',
+    desc: 'Phố cổ, khu chợ, hẻm Sài Gòn, phố đêm mưa… ngõ nào cũng chật cứng xe! Trượt từng chiếc mở đường cho xe cứu hoả 114. Có đèn giao thông, thanh chắn, rào chắn và ngõ hai lối ra.',
     chips: ['🧩 Lập kế hoạch', '🚗 60 ngõ', '💡 Có gợi ý'] },
   { url: '/kien-truc-su/', title: 'Kiến Trúc Sư Nhí', emoji: '🏗️',
     desc: 'Xếp khối gỗ giống hình mẫu, đọc bản vẽ nhìn từ trước, bên phải, trên xuống, và đếm cả những khối bị che. Rèn tư duy không gian.',
@@ -458,7 +458,7 @@ const BOARDS = [
   { title: '💻 Tự Lắp Máy Tính', url: '/may-tinh-cua-be/', rows: (readJSON('mtcb_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '⚙️ Cỗ Máy Bí Ẩn', url: '/co-may-bi-an/', rows: (readJSON('cmba_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🍰 Chia Bánh Phân Số', url: '/chia-banh/', rows: (readJSON('cbps_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
-  { title: '🚑 Ngõ Nhỏ Kẹt Xe', url: '/ngo-ket-xe/', rows: (readJSON('nnkx_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
+  { title: '🚒 Ngõ Nhỏ Kẹt Xe', url: '/ngo-ket-xe/', rows: (readJSON('nnkx_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🏗️ Kiến Trúc Sư Nhí', url: '/kien-truc-su/', rows: (readJSON('ktsn_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '✂️ Cắt Hoa Giấy Ngày Tết', url: '/cat-hoa-giay/', rows: (readJSON('chgt_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
   { title: '🍊 Mâm Ngũ Quả', url: '/mam-ngu-qua/', rows: (readJSON('mnq_board', {}).list || []).map(e => [e.n + (e.x ? ' · ' + e.x : ''), e.s + ' điểm']) },
