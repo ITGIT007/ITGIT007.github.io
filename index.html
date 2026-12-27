@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="h1227hoa04">
+<meta name="build" content="h1227hoa05">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#d3ecf9">
 <link rel="manifest" href="/manifest.webmanifest">
@@ -530,7 +530,8 @@ function progHTML(s) { const p = progOf(s), rest = NOTE[s] || (LVN[s] ? LVN[s] +
   if (p.txt) return p.txt + (p.part ? bar(p.part) : ''); if (p.done) return p.done >= p.max ? `Xong ${p.max} màn${bar(1)}` : `${p.done}/${p.max} màn${bar(p.done / p.max)}`;
   return p.got ? `Đã có ${p.got} sao` : p.max ? p.max + ' màn' : rest; }
 function nextTxt(s) { const p = progOf(s); return p.txt ? p.txt : p.max ? (p.done >= p.max ? `Đã qua hết ${p.max} màn` : `${p.done ? 'Tiếp màn' : 'Màn'} ${p.done + 1}/${p.max}`) : NOTE[s] || 'Chơi tiếp'; }
-const img = (s, eager) => `<img src="/covers/${s}.webp" width="960" height="600" alt="" decoding="async"${eager ? '' : ' loading="lazy"'} onerror="noImg(this)">`;
+const CV = "2712b"; // đổi mỗi khi thay ảnh bìa để điện thoại không giữ ảnh cũ
+const img = (s, eager) => `<img src="/covers/${s}.webp?v=${CV}" width="960" height="600" alt="" decoding="async"${eager ? '' : ' loading="lazy"'} onerror="noImg(this)">`;
 function noImg(im) { const g = byS[(im.src.match(/covers\/([^.]+)/) || [])[1]], b = document.createElement('span'); b.className = 'noimg'; b.textContent = g ? g.emoji : '🎮'; im.replaceWith(b); }
 const ttl = (g, t) => `<${t} class="title"><span class="em">${g.emoji} </span>${escH(g.title)}</${t}>`;
 
