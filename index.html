@@ -2,9 +2,9 @@
 <html lang="vi">
 <head>
 <meta charset="UTF-8">
-<meta name="build" content="c85419e281b1">
+<meta name="build" content="71c876e61803">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#d3ecf9">
+<meta name="theme-color" content="#f5e5c8">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Góc Game">
@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#1f3140; --mute:#53687a; --panel:#fff; --line:#d5e3ea; --sky:#d3ecf9; --play:#ff6a3d; --gold:#ffc53d; --leaf:#2f9e5b; --red:#e5383b; --disp:"Baloo 2", "Segoe UI", sans-serif; --pad:16px; }
+  :root { --ink:#1f3140; --mute:#4f5d69; --panel:#fff; --line:#d5e3ea; --sky:#f5e5c8; --play:#ff6a3d; --gold:#ffc53d; --leaf:#2f9e5b; --red:#e5383b; --disp:"Baloo 2", "Segoe UI", sans-serif; --pad:16px; }
   * { box-sizing:border-box; }
   [hidden] { display:none !important; }
   html { background:var(--sky); }
@@ -22,14 +22,14 @@
   :focus-visible { outline:3px solid #1577d2; outline-offset:2px; }
   .ic { width:24px; height:24px; flex:none; display:block; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   /* nền phong cảnh đứng yên phía sau */
-  #bg { position:fixed; inset:0; z-index:-1; pointer-events:none; background:linear-gradient(var(--sky), #e9f6f3 55%, #eef6df); } #bg svg { position:absolute; inset:0; width:100%; height:100%; }
+  #bg { position:fixed; inset:0; z-index:-1; pointer-events:none; background:var(--sky); } #bg svg { position:absolute; inset:0; width:100%; height:100%; }
 
   header { max-width:1180px; margin:0 auto; padding:max(12px, env(safe-area-inset-top)) var(--pad) 2px; display:flex; align-items:center; gap:14px; }
   .logo { margin:0; font:800 clamp(25px, 7.4vw, 38px)/1.15 var(--disp); white-space:nowrap; letter-spacing:-.01em; }
   .tag { margin:0; color:var(--mute); font-size:15px; }
   .hico { display:flex; gap:8px; margin-left:auto; flex:none; }
   .hi { display:flex; align-items:center; justify-content:center; gap:7px; height:44px; padding:0 15px 0 12px; border:0; border-radius:999px; background:var(--panel); box-shadow:0 1px 3px rgba(31,49,64,.16); font:700 15px var(--disp); cursor:pointer; }
-  .bar { position:sticky; top:0; z-index:5; padding:8px 0; background:linear-gradient(var(--sky) 84%, #d3ecf900); }
+  .bar { position:sticky; top:0; z-index:5; padding:8px 0; background:linear-gradient(var(--sky) 84%, #f5e5c800); }
   .filters { max-width:1180px; margin:0 auto; padding:3px var(--pad); display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; } .filters::-webkit-scrollbar { display:none; }
   .f { flex:none; display:flex; align-items:center; gap:6px; height:38px; padding:0 14px 0 10px; border:0; border-radius:999px; background:var(--panel); box-shadow:0 1px 3px rgba(31,49,64,.16); font:700 15px var(--disp); cursor:pointer; white-space:nowrap; }
   .f .ic { width:21px; height:21px; } .f[aria-pressed="true"] { background:var(--ink); color:#fff; }
@@ -424,10 +424,7 @@
   window.apfHow = card => { const d = card.querySelector('details') || card.querySelector('ul.how'); if (!d) return; if (d.tagName === 'UL') d.open = d.classList.contains('open'); d.open = !d.open; if (d.tagName === 'UL') d.classList.toggle('open', d.open); if (d.open) d.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }); };
 })();
 </script><!--/APPFX-->
-<div id="bg" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice"><g fill="#fff" opacity=".75"><ellipse cx="455" cy="150" rx="72" ry="17"/><ellipse cx="490" cy="136" rx="38" ry="19"/><ellipse cx="735" cy="250" rx="60" ry="14"/><ellipse cx="712" cy="238" rx="30" ry="16"/><ellipse cx="150" cy="220" rx="80" ry="17"/><ellipse cx="1050" cy="130" rx="86" ry="18"/></g>
-<path fill="#c4e2e6" d="M0 610C40 520 70 500 95 540C120 455 160 430 190 520C225 480 250 500 275 560C320 450 365 400 405 505C425 470 455 470 480 545C520 500 545 520 570 560C610 430 655 385 700 510C725 480 750 490 775 550C820 500 850 510 880 565C930 440 975 420 1015 530C1050 490 1080 500 1105 560C1140 510 1175 510 1200 550V800H0Z"/>
-<path fill="#c9e6cd" d="M0 640C120 585 230 610 340 625S560 590 690 615S960 590 1200 630V800H0Z"/>
-<g fill="#d6ebb9" stroke="#b7d791" stroke-width="3"><path d="M0 690C160 640 300 668 430 672S690 640 830 662S1080 655 1200 676V810H0Z"/><path fill="#cde6aa" d="M0 718C170 676 310 700 450 702S700 676 850 694S1090 690 1200 706V810H0Z"/><path fill="#d9ecb6" d="M0 746C180 712 320 730 470 732S720 710 870 724S1100 722 1200 734V810H0Z"/><path fill="#c5e09d" d="M0 774C190 748 330 760 490 762S740 744 890 754S1110 752 1200 762V810H0Z"/></g></svg></div>
+<div id="bg" aria-hidden="true"><svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><path fill="#f6e6ca" d="M0 0H1200V134H0Z"/><path fill="#f3e1c2" d="M0 134H1200V268H0Z"/><path fill="#f7e9cf" d="M0 268H1200V402H0Z"/><path fill="#f2dfbe" d="M0 402H1200V536H0Z"/><path fill="#f5e4c7" d="M0 536H1200V670H0Z"/><path fill="#f3e2c5" d="M0 670H1200V804H0Z"/><g fill="none" stroke="#c99a5b" stroke-width="1.500" opacity=".2"><path d="M0 24C200 23 320 26 600 31S1000 15 1200 24"/><path d="M0 50C200 48 320 42 600 46S1000 44 1200 50"/><path d="M0 76C200 82 320 74 600 79S1000 84 1200 76"/><path d="M0 100C200 109 320 98 600 91S1000 97 1200 100"/><path d="M0 155C200 154 320 151 600 158S1000 151 1200 155"/><path d="M0 178C200 173 320 183 600 173S1000 173 1200 178"/><path d="M0 205C200 196 320 202 600 202S1000 201 1200 205"/><path d="M0 235C200 235 320 236 600 232S1000 243 1200 235"/><path d="M0 293C200 290 320 289 600 290S1000 296 1200 293"/><path d="M0 315C200 306 320 317 600 319S1000 311 1200 315"/><path d="M0 341C200 340 320 334 600 342S1000 341 1200 341"/><path d="M0 376C200 385 320 367 600 377S1000 369 1200 376"/><path d="M0 421C200 423 320 421 600 427S1000 422 1200 421"/><path d="M0 447C200 453 320 453 600 443S1000 439 1200 447"/><path d="M0 477C200 468 320 479 600 480S1000 468 1200 477"/><path d="M0 509C200 513 320 511 600 512S1000 518 1200 509"/><path d="M0 551C200 556 320 543 600 547S1000 548 1200 551"/><path d="M0 580C200 578 320 585 600 582S1000 587 1200 580"/><path d="M0 612C200 619 320 611 600 617S1000 606 1200 612"/><path d="M0 644C200 646 320 644 600 636S1000 648 1200 644"/><path d="M0 686C200 683 320 687 600 693S1000 688 1200 686"/><path d="M0 715C200 716 320 714 600 723S1000 708 1200 715"/><path d="M0 745C200 746 320 745 600 741S1000 738 1200 745"/><path d="M0 779C200 774 320 779 600 785S1000 775 1200 779"/><ellipse cx="250" cy="64" rx="30" ry="7"/><ellipse cx="250" cy="64" rx="15" ry="3"/><ellipse cx="905" cy="200" rx="30" ry="7"/><ellipse cx="905" cy="200" rx="15" ry="3"/><ellipse cx="520" cy="468" rx="30" ry="7"/><ellipse cx="520" cy="468" rx="15" ry="3"/><ellipse cx="1040" cy="602" rx="30" ry="7"/><ellipse cx="1040" cy="602" rx="15" ry="3"/><ellipse cx="130" cy="738" rx="30" ry="7"/><ellipse cx="130" cy="738" rx="15" ry="3"/></g><g stroke="#a87b45" stroke-width="2" opacity=".26"><path d="M0 134H1200M0 268H1200M0 402H1200M0 536H1200M0 670H1200"/><path d="M760 0v134M330 134v134M980 268v134M560 402v134M210 536v134M840 670v134"/></g></svg></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-home" viewBox="0 0 24 24"><path fill="var(--a,#ff9f6b)" d="M5.500 10v8.500a1.500 1.500 0 0 0 1.500 1.500h10a1.500 1.500 0 0 0 1.500-1.500V10L12 4.500z"/><path d="M3 11.500 12 4l9 7.500M10 20v-5h4v5"/></symbol>
 <symbol id="i-album" viewBox="0 0 24 24"><rect x="4.500" y="3.500" width="15" height="17" rx="2.500" fill="var(--a,#ffd166)"/><path d="M8.300 3.500v17"/><path fill="#fff" stroke-width="1.500" d="M13.900 14.600s-3-1.700-3-3.800a1.600 1.600 0 0 1 3-.8 1.600 1.600 0 0 1 3 .8c0 2.100-3 3.800-3 3.800z"/></symbol>
