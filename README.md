@@ -1,4 +1,4 @@
-# Góc Game Cử Chỉ
+# Góc Game
 
 Trang chủ chọn game: https://itgit007.github.io/
 

@@ -1,7 +1,7 @@
 {
- "name": "Góc Game Cử Chỉ",
+ "name": "Góc Game",
  "short_name": "Góc Game",
- "description": "Game trí tuệ cho bé – chơi bằng bàn tay qua camera hoặc chạm.",
+ "description": "Game trí tuệ – chơi bằng bàn tay qua camera hoặc chạm.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
